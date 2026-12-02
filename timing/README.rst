@@ -1,15 +1,8 @@
-Timing benchmark
-================
+Timing (App. B)
+===============
 
-- ``test_timings.py``: wall-clock benchmark of MESA Custom Colors
-  configurations against a run with ``use_colors = .false.``. It has the same
-  code as ``python_helpers/test_timings.py`` in the MESA
-  ``star/test_suite/custom_colors`` test case. In that test case, run ``./mk``
-  and then ``python3 python_helpers/test_timings.py``. It writes plots and a CSV
-  summary to ``test_results/timing/``.
-- ``plot_timing_feature_breakdown.py``: draws ``timing_feature_breakdown.pdf``
-  (Matplotlib 3.11.2)::
+``test_timings.py`` is the benchmark behind Table 3. Run it from the MESA ``star/test_suite/custom_colors`` test case (``./mk``, then ``python3 python_helpers/test_timings.py``).
 
-      python plot_timing_feature_breakdown.py
+Figure::
 
-  The five bar heights are typed into the script.
+    python plot_timing_feature_breakdown.py   # Fig. S10; the bar heights are entered in the script
