@@ -1,95 +1,50 @@
-.. _rsp_colors_demo:
+RR Lyrae with Roman WFI filters
+===============================
 
-*****************************
-RSP + Colors Demonstration
-*****************************
+This folder holds the MESA RSP model of a fundamental-mode RR Lyrae star
+(0.65 Msun, Teff = 6600 K, L = 50 Lsun, Z = 0.0004) with MESA Custom Colors
+computing absolute AB magnitudes (10 pc) in the eight Roman WFI filters at
+every step.
 
-This test case demonstrates MESA Colors computing phase-resolved synthetic 
-photometry during Radial Stellar Pulsation (RSP) evolution of an RR Lyrae star.
+Contents
+--------
+- ``inlist_rsp_RR_Lyrae``: stage 1, builds the RSP model and runs without
+  Custom Colors until the pulsation is stable; writes ``settled.mod``.
+- ``inlist_rsp_RR_Lyrae_colors``: stage 2, restarts from ``settled.mod`` with
+  Custom Colors on, ``history_interval = 1`` and one SED file per model, for
+  100 more periods.
+- ``src/``: ``run_star_extras.f90`` with the stage 1 and stage 2 stopping rules.
+- ``LOGS_colors/history.data``: stage 2 history (the data behind the figures).
+- ``SED/``: per-model SED files written in stage 2 (``<filter>_SED_<model>.csv``).
+- ``plots/``: plotting scripts.
+- ``FN_Lyr/``: the FN Lyr (KIC 6936115) Kepler light-curve fit (see its README).
 
-Physical Setup
-==============
+The stage 1 history and the profile files are not included.
 
-The model is a fundamental-mode RR Lyrae pulsator with:
+Running the model
+-----------------
+With ``MESA_DIR`` set::
 
-- Mass: 0.65 |Msun|
-- Luminosity: 60 |Lsun|
-- Effective Temperature: 6500 K
-- Metallicity: Z = 0.0004
-- Expected Period: ~0.71 days
+    ./mk
+    ./rn
 
-Key Configuration
-=================
+The inlists read the Roman WFI filters and the Kurucz2003all grid from
+``../input_data``.
 
-This demonstration showcases the advantage of runtime synthetic photometry
-by capturing colors at every RSP timestep:
+Making the paper figures
+------------------------
+From this folder, with Matplotlib 3.11.2::
 
-.. code-block:: fortran
+    python plots/plot_rsp_roman.py
 
-   ! ~1000 timesteps per pulsation cycle
-   RSP_target_steps_per_cycle = 1000
-   
-   ! Record colors at EVERY timestep
-   history_interval = 1
-   
-   ! Johnson UBVRI filter system
-   instrument = '/colors/data/filters/Generic/Johnson'
-   mag_system = 'Vega'
+writes ``fig_teff_sed.pdf``, ``fig_radius_sed.pdf`` and ``fig_lightcurves.pdf``
+to ``plots/`` (it also writes diagnostic figures that the paper does not use).
 
-With these settings, the simulation produces approximately 1000 synthetic 
-magnitude measurements per 0.71-day pulsation cycle—far exceeding the 
-temporal resolution achievable through post-processing approaches.
+With Matplotlib 3.10.8::
 
-Output
-======
+    python plots/plot_rsp_roman_radius_diagnostic.py --output_dir plots/diagnostics
 
-The ``history.data`` file contains:
+writes ``plots/diagnostics/fig_radius_diagnostic.pdf``. Use only that file
+from this run; its other outputs share names with the first script's figures.
 
-- Standard RSP outputs: ``rsp_phase``, ``rsp_period_in_days``, ``rsp_DeltaMag``
-- Synthetic magnitudes: ``U``, ``B``, ``V``, ``R``, ``I`` (absolute magnitudes)
-- Stellar parameters: ``log_Teff``, ``log_L``, ``photosphere_r``
-
-Generating Figures
-==================
-
-After running the model, generate the paper figures with:
-
-.. code-block:: bash
-
-   python plot_rsp_figures.py LOGS/history.data
-
-This produces:
-
-1. ``rsp_lightcurve.pdf`` - Multi-band light curves showing:
-   
-   - Wavelength-dependent amplitude (B > V > R > I)
-   - Phase offset between bands (B maximum precedes I maximum)
-   - Smooth sampling of rapid rise to maximum
-
-2. ``rsp_colorloop.pdf`` - Color-magnitude diagram showing:
-   
-   - Counterclockwise hysteresis loop in (B-V, V) space
-   - Different colors at same magnitude on rising vs falling branches
-   - Direct observable signature of pulsation dynamics
-
-Scientific Context
-==================
-
-This demonstration is relevant for:
-
-- **LSST**: Multi-band time-domain photometry of millions of RR Lyrae stars
-- **Roman GBTDS**: Infrared light curves of bulge pulsating variables
-- **PLATO**: Asteroseismic characterization of classical pulsators
-
-The ability to generate synthetic photometry at native RSP cadence enables
-direct forward-modeling of observed light curves without temporal interpolation,
-facilitating period-luminosity-color calibrations and variable star population
-synthesis.
-
-Reference
-=========
-
-See Section X.X of Miller, Joyce, Mocz et al. (2025), "MESA Colors: Synthetic 
-Photometry During Stellar Evolution with MESA"
-
-Last Updated: 2025
+Both scripts read ``LOGS_colors/history.data`` and ``SED/`` by default.

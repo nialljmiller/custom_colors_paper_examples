@@ -32,6 +32,13 @@ mpl.rcParams.update({
 
 BASE = Path(__file__).resolve().parent
 
+# HZ 43 is left out of the reliable subset in Gaia G, G_BP and G_RP, and is not plotted in those three panels.
+# Criterion: Gaia DR3 corrected BP/RP flux excess |C*| > 5 sigma_C* (Riello+2021 eqs 6, 18)
+# and >50% of RP transits flagged blended. HZ 43: C* = 14.9 sigma, 69/73 RP transits blended,
+# resolved DR3 neighbour at 2.37 arcsec with RP = 11.99 (HZ 43 B). All other reliable stars: |C*| < 3.5 sigma, <=26% RP blended.
+GAIA_BANDS = {"G", "Gbp", "Grp"}
+GAIA_EXCLUDE = {"hz43"}
+
 BANDS = [
     ("V",         "Johnson $V$",       "energy"),
     ("B",         "Johnson $B$",       "energy"),
@@ -69,7 +76,8 @@ def main():
         else:
             v_all = df[col].dropna()
         # Reliable set
-        v_rel = df.loc[df["calspec_prefix"].isin(reliable) &
+        rel_b = (reliable - GAIA_EXCLUDE) if band in GAIA_BANDS else reliable
+        v_rel = df.loc[df["calspec_prefix"].isin(rel_b) &
                        (df.get(qcol, "ok") == "ok"), col].dropna()
 
         def stats(v):
@@ -142,9 +150,14 @@ def main():
         yerr = df[pub_err_col].to_numpy() * 1000.0 if pub_err_col else np.zeros_like(teff)
 
         # reliable vs other
-        is_rel = df["calspec_prefix"].isin(reliable).to_numpy()
+        is_rel = df["calspec_prefix"].isin((reliable - GAIA_EXCLUDE) if band in GAIA_BANDS else reliable).to_numpy()
         sel_rel = mask_ok.to_numpy() & is_rel
         sel_oth = mask_ok.to_numpy() & ~is_rel
+        # HZ 43 is not plotted in the three Gaia panels (it stays in every other panel)
+        if band in GAIA_BANDS:
+            not_ex = ~df["calspec_prefix"].isin(GAIA_EXCLUDE).to_numpy()
+            sel_oth = sel_oth & not_ex
+            mask_bad = mask_bad & pd.Series(not_ex, index=df.index)
 
         ax.axhline(0, color="k", lw=0.5, alpha=0.6)
         ax.errorbar(teff[sel_rel], resid[sel_rel], yerr=np.where(np.isfinite(yerr[sel_rel]), yerr[sel_rel], 0),
@@ -161,7 +174,7 @@ def main():
         v_rel = resid[sel_rel]
         if len(v_rel) > 0:
             med = np.median(np.abs(v_rel))
-            ax.text(0.03, 0.03, f"$|$med$|$ = {med:.0f} mmag\n$N$ = {len(v_rel)}",
+            ax.text(0.03, 0.03, f"med$|\\Delta|$ = {med:.0f} mmag\n$N$ = {len(v_rel)}",
                     transform=ax.transAxes, fontsize=9, va="bottom", ha="left",
                     bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="black", lw=0.5))
 

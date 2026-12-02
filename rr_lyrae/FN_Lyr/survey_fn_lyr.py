@@ -290,11 +290,11 @@ def main():
     # ---- combined scores ---------------------------------------------------
     # Morphology = amplitude-normalized shape residual against the REAL FN Lyr
     # curve (lower = better). This compares shape independent of amplitude, so
-    # flat/dead models no longer score as "good morphology", and the model is
+    # flat/dead models do not score as "good morphology", and the model is
     # only penalized where its shape DIFFERS from the observed star (e.g. an
     # over-produced descending-branch bump or an over-sharp rise).
     df["morph_score"] = df["shape_resid"]
-    # Overall: equal weight period / amplitude / morphology (per decision).
+    # Overall: equal weight period / amplitude / morphology.
     # Normalizations chosen so a "good" model scores ~1 on each axis:
     #   2% period, 5% amplitude, 0.06 normalized-shape-residual.
     pe = df["period_err"] / 0.02

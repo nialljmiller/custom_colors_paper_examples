@@ -20,15 +20,13 @@ Both are full ForwardResults — wavelengths, surface flux, observed flux —
 so downstream code can combine them however it likes (e.g. rotational
 modulation as a function of visible spot fraction).
 
-Usage
------
-    python yrec_sed_interface.py \\
-        --tracks  /path/to/YREC/ \\
-        --grid    /path/to/atmosphere/grid/ \\
-        --filters /path/to/filters/ \\
-        --output  /path/to/output/ \\
-        --mag-system AB \\
-        --distance-pc 10.0
+Usage, from the yrec folder
+---------------------------
+    python yrec_sed_interface.py
+
+The settings are in the block at the bottom of this file: tracks from tracks/,
+the Kurucz2003all__alpha_00 grid and the Johnson filters from ../input_data/,
+AB magnitudes, hermite interpolation, 10 pc. Output goes to ./<track>/.
 """
 
 from __future__ import annotations
@@ -250,7 +248,7 @@ def run_all_tracks(
     output_dir.mkdir(parents=True, exist_ok=True)
 
     if verbose:
-        print("Loading atmosphere grid ...", grid_dir, Path(grid_dir), Path(grid_dir).resolve)
+        print("Loading atmosphere grid ...", grid_dir)
     grid = load_grid(grid_dir)
 
     if verbose:
@@ -287,10 +285,10 @@ def run_all_tracks(
 
 if __name__ == "__main__":
 
-    tracks = '/home/njm/MESA/MESA_Colors_Tests/YREC/tracks/'
-    grid   = '/home/njm/SED_Tools/data/stellar_models/Kurucz2003all__alpha_00/'
-    filters = '/home/njm/SED_Tools/data/filters/Generic/Johnson/'
-    output = '/home/njm/MESA/MESA_Colors_Tests/YREC/'
+    tracks = 'tracks/'
+    grid   = '../input_data/stellar_models/Kurucz2003all__alpha_00/'
+    filters = '../input_data/filters/Generic/Johnson/'
+    output = './'
     distance_pc = 10.0
     mag_system = "AB"
     interp_method = 'hermite'

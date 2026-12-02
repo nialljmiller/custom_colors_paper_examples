@@ -2,25 +2,22 @@
 """
 plot_rsp_roman.py
 =================
-Consolidated plotting for MESA Colors RSP RR Lyrae, Roman WFI edition.
-
-Incorporates all functionality from plot_rsp.py, plot_rsp_enhanced.py,
-and plot_rsp_radius_temp.py, updated for Roman WFI filters.
+Plotting for the MESA Custom Colors RSP RR Lyrae run with Roman WFI filters.
 
 Figures produced:
 
   Standard:
-    fig_lightcurves.pdf          Phased light curves, 4 Roman bands stacked
+    fig_lightcurves.pdf          Phased light curves, representative Roman bands stacked
     fig_amplitudes.pdf           Amplitude vs wavelength + Planck theory
     fig_phase_offset.pdf         Phase of max light vs wavelength
     fig_colorloop.pdf            (F062-F184) vs F106 colour-magnitude loop
 
   Physics diagnostics:
-    fig_radius_sed.pdf           ** NEW ** 2x2:
+    fig_radius_sed.pdf           2x2:
                                    left  = R vs (F062-F184) colour, phase-coloured
                                    right = SED at max-R / min-R (top) +
                                            delta SED residual (bottom, shared x-axis)
-    fig_teff_sed.pdf             ** NEW ** 2x2:
+    fig_teff_sed.pdf             2x2:
                                    left  = Teff vs (F062-F184) colour, phase-coloured
                                    right = SED at max-T / min-T (top) +
                                            delta SED residual (bottom, shared x-axis)
@@ -30,6 +27,9 @@ Figures produced:
   Optional (subfolders):
     cmd/                         All colour-magnitude combinations (--cmd)
     cc/                          All colour-colour combinations    (--cmd)
+
+Paper figures from this script: fig_teff_sed.pdf, fig_radius_sed.pdf and
+fig_lightcurves.pdf (made with Matplotlib 3.11.2).
 
 Usage:
     python plot_rsp_roman.py
@@ -48,16 +48,16 @@ import matplotlib.pyplot as plt
 from matplotlib.gridspec import GridSpec
 
 plt.rcParams.update({
-    'font.size': 11, 'font.family': 'serif',
-    'axes.labelsize': 12, 'axes.titlesize': 11,
-    'xtick.labelsize': 10, 'ytick.labelsize': 10,
-    'legend.fontsize': 9, 'figure.dpi': 150,
+    'font.size': 9, 'font.family': 'serif',
+    'axes.labelsize': 9.5, 'axes.titlesize': 9,
+    'xtick.labelsize': 8.5, 'ytick.labelsize': 8.5,
+    'legend.fontsize': 7.5, 'figure.dpi': 150,
     'savefig.dpi': 300, 'savefig.bbox': 'tight',
 })
 
 SCRIPT_DIR   = Path(__file__).resolve().parent
 PARENT_DIR   = SCRIPT_DIR.parent
-DEFAULT_LOGS = PARENT_DIR / 'LOGS'
+DEFAULT_LOGS = PARENT_DIR / 'LOGS_colors'
 DEFAULT_OUT  = SCRIPT_DIR
 
 # ---------------------------------------------------------------------------
@@ -68,11 +68,12 @@ ROMAN_FILTERS = {
     'F087': {'lambda_eff': 8700,  'lambda_lo': 7600,  'lambda_hi': 10000, 'color': '#FF6600'},
     'F106': {'lambda_eff': 10600, 'lambda_lo': 9300,  'lambda_hi': 11900, 'color': '#FFAA00'},
     'F129': {'lambda_eff': 12900, 'lambda_lo': 11500, 'lambda_hi': 14500, 'color': '#99CC00'},
+    'F146': {'lambda_eff': 14600, 'lambda_lo': 9270,  'lambda_hi': 20000, 'color': '#444444'},
     'F158': {'lambda_eff': 15800, 'lambda_lo': 13800, 'lambda_hi': 17700, 'color': '#33BB55'},
     'F184': {'lambda_eff': 18400, 'lambda_lo': 16800, 'lambda_hi': 20000, 'color': '#1166AA'},
     'F213': {'lambda_eff': 21300, 'lambda_lo': 19500, 'lambda_hi': 23000, 'color': '#660099'},
 }
-ROMAN_ORDER = ['F062', 'F087', 'F106', 'F129', 'F158', 'F184', 'F213']
+ROMAN_ORDER = ['F062', 'F087', 'F106', 'F129', 'F146', 'F158', 'F184', 'F213']
 
 H   = 6.626e-27   # erg s
 C   = 2.998e10    # cm/s
@@ -279,7 +280,7 @@ def save(fig, output_dir, stem):
 
 
 # ===========================================================================
-# ── THE TWO NEW KEY FIGURES ──────────────────────────────────────────────
+# ── SED FIGURES ──────────────────────────────────────────────────────────
 # ===========================================================================
 
 def _sed_panel_pair(fig, gs_row, gs_col, snap_a, snap_b, label_a, label_b,
@@ -304,10 +305,10 @@ def _sed_panel_pair(fig, gs_row, gs_col, snap_a, snap_b, label_a, label_b,
     shade_roman(ax_sed,   label_ax=(ax_sed if add_filter_labels else None))
     shade_roman(ax_delta)
 
-    ax_sed.plot(wl, F_a_n, color=color_a, lw=2.2,
+    ax_sed.plot(wl, F_a_n, color=color_a, lw=1.3,
                 label=(r'$T_{\rm eff}$=' + f'{snap_a["T"]:.0f} K, '
                        r'$R$=' + f'{snap_a["R"]:.4f}' + r' $R_\odot$  (' + label_a + ')'))
-    ax_sed.plot(wl, F_b_n, color=color_b, lw=2.2, ls='--',
+    ax_sed.plot(wl, F_b_n, color=color_b, lw=1.3, ls='--',
                 label=(r'$T_{\rm eff}$=' + f'{snap_b["T"]:.0f} K, '
                        r'$R$=' + f'{snap_b["R"]:.4f}' + r' $R_\odot$  (' + label_b + ')'))
     ax_sed.fill_between(wl, F_b_n, F_a_n, alpha=0.10, color='gray')
@@ -463,21 +464,22 @@ def _right_sed_panels(fig, inner_gs, sed_a, sed_b, label_a, label_b,
             ax.axvline(p['lambda_eff'], color=p['color'],
                        alpha=0.28, lw=0.8, ls='--', zorder=1)
         # Filter labels inside the top panel (at ~85% height so they don't clip)
-        ax_sed.text(p['lambda_eff'], 0.93, filt,
+        _k = ROMAN_ORDER.index(filt)
+        ax_sed.text(p['lambda_eff'], 0.92 if _k % 2 == 0 else 0.82, filt,
                     transform=ax_sed.get_xaxis_transform(),
-                    ha='center', va='bottom', fontsize=8,
+                    ha='center', va='bottom', fontsize=6.5,
                     color=p['color'], fontweight='bold')
  
     # ── Top panel: SED comparison ────────────────────────────────────────
     ax_sed.fill_between(wl_a, fl_b_n, fl_a_n, alpha=0.12, color='gray', zorder=2)
-    ax_sed.plot(wl_a, fl_a_n, color=color_a, lw=2.2, zorder=3, label=label_a)
-    ax_sed.plot(wl_a, fl_b_n, color=color_b, lw=2.2, ls='--', zorder=3, label=label_b)
+    ax_sed.plot(wl_a, fl_a_n, color=color_a, lw=1.3, zorder=3, label=label_a)
+    ax_sed.plot(wl_a, fl_b_n, color=color_b, lw=1.3, ls='--', zorder=3, label=label_b)
  
     ax_sed.set_xscale('log')
     ax_sed.set_xlim(WL_LO, WL_HI)
     ax_sed.set_ylim(bottom=0.0)
     ax_sed.set_ylabel(r'$F_\lambda$ (normalised)')
-    ax_sed.legend(loc='center right', framealpha=0.92, fontsize=8)
+    ax_sed.legend(loc='center right', framealpha=0.92, fontsize=7)
     ax_sed.grid(True, which='both', alpha=0.12, lw=0.5)
     #ax_sed.set_title(title_top, fontsize=10)
     # Hide x tick labels — panels are butted together; bottom panel carries them
@@ -504,22 +506,26 @@ def _right_sed_panels(fig, inner_gs, sed_a, sed_b, label_a, label_b,
         if not np.isfinite(val):
             continue
         ax_delta.scatter(p['lambda_eff'], val, color=p['color'],
-                         s=80, zorder=6, edgecolors='k', lw=0.8)
+                         s=28, zorder=6, edgecolors='k', lw=0.5)
         # Label above or below the circle depending on sign
-        offset = 9 if val >= 0 else -14
+        _k = ROMAN_ORDER.index(filt)
+        _lo, _hi = ax_delta.get_ylim()
+        _above = (_hi - val) > (val - _lo)
+        offset = (6 if _k % 2 == 0 else 14) if _above else (-10 if _k % 2 == 0 else -18)
         ax_delta.annotate(filt, (p['lambda_eff'], val),
                           xytext=(0, offset), textcoords='offset points',
-                          ha='center', fontsize=7, color=p['color'])
+                          ha='center', fontsize=6.5, color=p['color'])
  
     ax_delta.set_xscale('log')
     ax_delta.set_xlim(WL_LO, WL_HI)
  
     # Human-readable x tick labels in Angstroms (log-spaced)
     import matplotlib.ticker as mticker
-    ticks = [5000, 6000, 7000, 10000, 15000, 20000]
+    ticks = [5000, 7000, 10000, 15000, 20000]
     ax_delta.set_xticks(ticks)
     ax_delta.xaxis.set_major_formatter(mticker.FuncFormatter(
         lambda x, _: f'{int(x):,}'))
+    ax_delta.xaxis.set_minor_formatter(mticker.NullFormatter())
     #ax_delta.set_xlabel(r'Wavelength ($\mathrm{\AA}$)')
     ax_delta.set_ylabel(r'$\Delta F_\lambda$ (normalised)')
     ax_delta.grid(True, which='both', alpha=0.12, lw=0.5)
@@ -550,7 +556,7 @@ def plot_radius_sed(data, output_dir, sed_dir, min_periods=4.0):
         if need not in mag_cols:
             print(f'fig_radius_sed: missing {need} — skipping.'); return
  
-    mask = get_settled_mask(data, min_periods=min_periods, single_cycle=True)
+    mask = get_settled_mask(data, min_periods=min_periods, single_cycle=False)
     if mask.sum() < 50:
         mask = np.ones(len(data), dtype=bool)
  
@@ -596,26 +602,26 @@ def plot_radius_sed(data, output_dir, sed_dir, min_periods=4.0):
         label_minR = f'Min R = {radius[idx_minR]:.4f} Rsun'
  
     from matplotlib.gridspec import GridSpecFromSubplotSpec
-    fig    = plt.figure(figsize=(13, 6.5))
-    outer  = GridSpec(1, 2, figure=fig, width_ratios=[1, 1.5], wspace=0.38)
+    fig    = plt.figure(figsize=(7.1, 3.5))
+    outer  = GridSpec(1, 2, figure=fig, width_ratios=[1, 1.5], wspace=0.42)
     ax_left = fig.add_subplot(outer[0, 0])
     inner_gs = GridSpecFromSubplotSpec(2, 1, subplot_spec=outer[0, 1], hspace=0.0)
  
     # Left panel
     sc = ax_left.scatter(color, radius, c=phase, cmap='twilight_shifted',
-                         s=8, alpha=0.8, edgecolors='none', rasterized=True)
+                         s=4, alpha=0.8, edgecolors='none', rasterized=True)
     plt.colorbar(sc, ax=ax_left, label='Pulsation Phase', shrink=1.0, pad=0.0)
     add_arrow(ax_left, phase, color, radius, phi=0.25)
     ax_left.scatter(color[idx_maxR], radius[idx_maxR],
-                    marker='*', s=200, color='#CC2200', zorder=10,
+                    marker='*', s=70, color='#CC2200', zorder=10,
                     label=f'Max R')# (model {mn_maxR})')
     ax_left.scatter(color[idx_minR], radius[idx_minR],
-                    marker='s', s=100, color='#1166AA', zorder=10,
+                    marker='s', s=35, color='#1166AA', zorder=10,
                     label=f'Min R')# (model {mn_minR})')
     ax_left.set_xlabel(r'$F_{062} - F_{184}$ (mag)')
     ax_left.set_ylabel(r'Photospheric Radius ($R_\odot$)')
     #ax_left.set_title('Radius vs Roman colour', fontsize=10)
-    ax_left.legend(framealpha=0.9, fontsize=9)
+    ax_left.legend(framealpha=0.9, fontsize=7.5)
     ax_left.grid(True, alpha=0.18, lw=0.5)
  
     # Right panels — real SEDs
@@ -654,7 +660,7 @@ def plot_teff_sed(data, output_dir, sed_dir, min_periods=4.0):
         if need not in mag_cols:
             print(f'fig_teff_sed: missing {need} — skipping.'); return
  
-    mask = get_settled_mask(data, min_periods=min_periods, single_cycle=True)
+    mask = get_settled_mask(data, min_periods=min_periods, single_cycle=False)
     if mask.sum() < 50:
         mask = np.ones(len(data), dtype=bool)
  
@@ -693,26 +699,26 @@ def plot_teff_sed(data, output_dir, sed_dir, min_periods=4.0):
                   r'$R$=' + f'{radius[idx_cold]:.4f}' + r' $R_\odot$')
  
     from matplotlib.gridspec import GridSpecFromSubplotSpec
-    fig    = plt.figure(figsize=(13, 6.5))
-    outer  = GridSpec(1, 2, figure=fig, width_ratios=[1, 1.5], wspace=0.38)
+    fig    = plt.figure(figsize=(7.1, 3.5))
+    outer  = GridSpec(1, 2, figure=fig, width_ratios=[1, 1.5], wspace=0.42)
     ax_left = fig.add_subplot(outer[0, 0])
     inner_gs = GridSpecFromSubplotSpec(2, 1, subplot_spec=outer[0, 1], hspace=0.0)
  
     # Left panel
     sc = ax_left.scatter(color, teff, c=phase, cmap='twilight_shifted',
-                         s=8, alpha=0.8, edgecolors='none', rasterized=True)
+                         s=4, alpha=0.8, edgecolors='none', rasterized=True)
     plt.colorbar(sc, ax=ax_left, label='Pulsation Phase', shrink=1., pad=0.0)
     add_arrow(ax_left, phase, color, teff, phi=0.25)
     ax_left.scatter(color[idx_hot], teff[idx_hot],
-                    marker='*', s=200, color='#CC2200', zorder=10,
+                    marker='*', s=70, color='#CC2200', zorder=10,
                     label=f'Hottest')# (model {mn_hot})')
     ax_left.scatter(color[idx_cold], teff[idx_cold],
-                    marker='s', s=100, color='#1166AA', zorder=10,
+                    marker='s', s=35, color='#1166AA', zorder=10,
                     label=f'Coldest')# (model {mn_cold})')
     ax_left.set_xlabel(r'$F_{062} - F_{184}$ (mag)')
     ax_left.set_ylabel(r'$T_{\rm eff}$ (K)')
     #ax_left.set_title('Temperature vs Roman colour', fontsize=10)
-    ax_left.legend(framealpha=0.9, fontsize=9)
+    ax_left.legend(framealpha=0.9, fontsize=7.5)
     ax_left.grid(True, alpha=0.18, lw=0.5)
  
     # Right panels — real SEDs
@@ -732,7 +738,7 @@ def plot_teff_sed(data, output_dir, sed_dir, min_periods=4.0):
 
 def plot_lightcurves(data, output_dir, min_periods=4.0):
     mag_cols = find_roman_columns(data)
-    show = [f for f in ['F062', 'F106', 'F158', 'F213'] if f in mag_cols]
+    show = [f for f in ['F062', 'F106', 'F146', 'F184', 'F213'] if f in mag_cols]
     if not show:
         print('fig_lightcurves: no suitable Roman columns — skipping.'); return
 
@@ -746,7 +752,7 @@ def plot_lightcurves(data, output_dir, min_periods=4.0):
         mask = np.ones(len(data), dtype=bool)
 
     ph = phase[mask]
-    fig, axes = plt.subplots(len(show), 1, figsize=(7, 1.9*len(show)+0.5), sharex=True)
+    fig, axes = plt.subplots(len(show), 1, figsize=(3.4, 1.0*len(show)+0.45), sharex=True)
     if len(show) == 1:
         axes = [axes]
 
@@ -755,13 +761,13 @@ def plot_lightcurves(data, output_dir, min_periods=4.0):
         mag = np.asarray(data[mag_cols[filt]], dtype=float)[mask]
         ok  = np.isfinite(mag)
         srt = np.argsort(ph[ok])
-        ax.plot(ph[ok][srt], mag[ok][srt], '.', ms=1.5, alpha=0.55,
+        ax.plot(ph[ok][srt], mag[ok][srt], '.', ms=1.2, alpha=0.6,
                 color=p['color'], rasterized=True)
         ax.invert_yaxis()
         amp = np.nanmax(mag[ok]) - np.nanmin(mag[ok])
-        ax.set_ylabel(f'{filt}\n(mag)', fontsize=10)
+        ax.set_ylabel(f'{filt}\n(mag)', fontsize=9)
         ax.text(0.98, 0.93, f'A = {amp:.2f} mag',
-                transform=ax.transAxes, ha='right', va='top', fontsize=9,
+                transform=ax.transAxes, ha='right', va='top', fontsize=8,
                 color=p['color'],
                 bbox=dict(boxstyle='round,pad=0.3', fc='white', ec='none', alpha=0.8))
         ax.grid(True, alpha=0.15, lw=0.5)
@@ -878,7 +884,7 @@ def plot_colorloop(data, output_dir, min_periods=4.0):
     F184  = np.asarray(data[mag_cols['F184']], dtype=float)
     color = F062 - F184
     phase = get_phase(data)
-    mask  = get_settled_mask(data, min_periods=min_periods, single_cycle=True)
+    mask  = get_settled_mask(data, min_periods=min_periods, single_cycle=False)
     if mask.sum() < 50:
         mask = np.ones(len(data), dtype=bool)
 
@@ -919,7 +925,7 @@ def plot_radius_diagnostic(data, output_dir, min_periods=4.0):
     if 'photosphere_r' not in data.dtype.names:
         print('fig_radius_diagnostic: no photosphere_r — skipping.'); return
 
-    mask = get_settled_mask(data, min_periods=min_periods, single_cycle=True)
+    mask = get_settled_mask(data, min_periods=min_periods, single_cycle=False)
     if mask.sum() < 50:
         mask = np.ones(len(data), dtype=bool)
 
@@ -981,7 +987,7 @@ def plot_temp_diagnostic(data, output_dir, min_periods=4.0):
         if need not in mag_cols:
             print(f'fig_temp_diagnostic: missing {need} — skipping.'); return
 
-    mask = get_settled_mask(data, min_periods=min_periods, single_cycle=True)
+    mask = get_settled_mask(data, min_periods=min_periods, single_cycle=False)
     if mask.sum() < 50:
         mask = np.ones(len(data), dtype=bool)
 
@@ -1043,7 +1049,7 @@ def plot_cmd_cc(data, output_dir, min_periods=4.0):
         print('plot_cmd_cc: fewer than 2 Roman bands — skipping.'); return
 
     phase = get_phase(data)
-    mask  = get_settled_mask(data, min_periods=min_periods, single_cycle=True)
+    mask  = get_settled_mask(data, min_periods=min_periods, single_cycle=False)
     if mask.sum() < 50:
         mask = np.ones(len(data), dtype=bool)
 
@@ -1111,25 +1117,117 @@ def plot_cmd_cc(data, output_dir, min_periods=4.0):
 # Main
 # ===========================================================================
 
-def print_statistics(data, mag_cols):
+def print_statistics(data, mag_cols, min_periods=4.0):
+    """
+    Print statistics for the full run and for the settled multi-cycle sample.
+
+    The plotted analysis uses all models with rsp_num_periods >= min_periods
+    when that column is available.  These statistics use the same selection.
+    """
     print('\n=== Run statistics ===')
     print(f'Total models: {len(data)}')
+
+    periods = None
     if 'rsp_num_periods' in data.dtype.names:
-        n = int(np.nanmax(data['rsp_num_periods']))
-        print(f'Pulsation cycles: {n},  ~{len(data)//max(n,1)} pts/cycle')
+        periods = np.asarray(data['rsp_num_periods'], dtype=float)
+        finite_periods = np.isfinite(periods)
+        if finite_periods.any():
+            n = int(np.nanmax(periods[finite_periods]))
+            print(f'Pulsation cycles: {n},  ~{len(data)//max(n,1)} pts/cycle')
+
+    settled = get_settled_mask(data, min_periods=min_periods, single_cycle=False)
+    if settled.sum() < 50:
+        settled = np.ones(len(data), dtype=bool)
+
+    print(f'Settled sample: {settled.sum()} models '
+          f'(rsp_num_periods >= {min_periods:g}, all later cycles)')
+
+    cycle_ids = None
+    if periods is not None:
+        finite_settled = settled & np.isfinite(periods)
+        if finite_settled.any():
+            pmin = np.nanmin(periods[finite_settled])
+            pmax = np.nanmax(periods[finite_settled])
+            cycle_ids = np.floor(periods[finite_settled]).astype(int)
+            cycle_ids = np.unique(cycle_ids)
+            print(f'Settled period span: {pmin:.3f} to {pmax:.3f}')
+            if len(cycle_ids) > 0:
+                print(f'Cycle bins represented: {cycle_ids[0]} to {cycle_ids[-1]} '
+                      f'({len(cycle_ids)} bins)')
+
     if 'rsp_period_in_days' in data.dtype.names:
         p = np.asarray(data['rsp_period_in_days'], dtype=float)
-        v = p > 0
-        if v.any():
-            print(f'Mean period: {np.nanmean(p[v]):.5f} days')
+        v_all = np.isfinite(p) & (p > 0)
+        v_set = v_all & settled
+        if v_all.any():
+            print(f'Mean period, full run:    {np.nanmean(p[v_all]):.5f} days')
+        if v_set.any():
+            print(f'Mean period, settled:     {np.nanmean(p[v_set]):.5f} days')
+
+    def per_cycle_amp(values):
+        if periods is None:
+            return None
+        p = np.asarray(periods, dtype=float)
+        values = np.asarray(values, dtype=float)
+        ok_base = settled & np.isfinite(p) & np.isfinite(values)
+        if ok_base.sum() < 10:
+            return None
+        ids = np.floor(p[ok_base]).astype(int)
+        vals = values[ok_base]
+        amps = []
+        for cid in np.unique(ids):
+            m = ids == cid
+            if m.sum() >= 10:
+                amps.append(np.nanmax(vals[m]) - np.nanmin(vals[m]))
+        if len(amps) == 0:
+            return None
+        amps = np.asarray(amps, dtype=float)
+        return np.nanmean(amps), np.nanstd(amps), len(amps)
+
+    print('\nSettled multi-cycle amplitudes:')
     for filt in ROMAN_ORDER:
         if filt in mag_cols:
             mag = np.asarray(data[mag_cols[filt]], dtype=float)
-            ok  = np.isfinite(mag)
+            ok = settled & np.isfinite(mag)
             if ok.any():
-                print(f'  {filt}: A = {np.nanmax(mag[ok])-np.nanmin(mag[ok]):.3f} mag')
-    print('======================\n')
+                amp = np.nanmax(mag[ok]) - np.nanmin(mag[ok])
+                cyc = per_cycle_amp(mag)
+                if cyc is None:
+                    print(f'  {filt}: A = {amp:.3f} mag')
+                else:
+                    mean_amp, std_amp, ncyc = cyc
+                    print(f'  {filt}: A = {amp:.3f} mag; '
+                          f'cycle mean = {mean_amp:.3f} ± {std_amp:.3f} mag '
+                          f'(N={ncyc})')
 
+    if 'F062' in mag_cols and 'F184' in mag_cols:
+        f062 = np.asarray(data[mag_cols['F062']], dtype=float)
+        f184 = np.asarray(data[mag_cols['F184']], dtype=float)
+        color = f062 - f184
+        ok = settled & np.isfinite(color)
+        if ok.any():
+            amp = np.nanmax(color[ok]) - np.nanmin(color[ok])
+            print(f'\nSettled colour F062-F184: '
+                  f'{np.nanmin(color[ok]):.3f} to {np.nanmax(color[ok]):.3f} '
+                  f'(Δ = {amp:.3f} mag)')
+
+        if 'photosphere_r' in data.dtype.names:
+            radius = np.asarray(data['photosphere_r'], dtype=float)
+            ok_r = settled & np.isfinite(radius) & np.isfinite(color)
+            if ok_r.any():
+                print(f'Settled radius: {np.nanmin(radius[ok_r]):.4f} to '
+                      f'{np.nanmax(radius[ok_r]):.4f} Rsun '
+                      f'(Pearson r with F062-F184 = {pearson_r(radius[ok_r], color[ok_r]):.3f})')
+
+        teff = get_teff(data)
+        if teff is not None:
+            ok_t = settled & np.isfinite(teff) & np.isfinite(color)
+            if ok_t.any():
+                print(f'Settled Teff: {np.nanmin(teff[ok_t]):.0f} to '
+                      f'{np.nanmax(teff[ok_t]):.0f} K '
+                      f'(Pearson r with F062-F184 = {pearson_r(teff[ok_t], color[ok_t]):.3f})')
+
+    print('======================\n')
 
 def main():
     parser = argparse.ArgumentParser(
@@ -1168,7 +1266,7 @@ def main():
     print(f'Loaded {len(data)} models')
 
     mag_cols = find_roman_columns(data)
-    print_statistics(data, mag_cols)
+    print_statistics(data, mag_cols, args.min_periods)
 
     mp = args.min_periods
 

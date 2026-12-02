@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Main-paper figure for the live Alpha Cen A/B Custom Colors fits.
+"""Make fig_alpha_cen_runtime_fit.pdf from the Alpha Cen A and B search results.
 
-Run from ~/MESA/alpha_cen_colors, or pass that directory with --root.
+--root is the directory that holds alpha_cen_a/ and alpha_cen_b/.
 """
 
 from argparse import ArgumentParser
@@ -108,8 +108,8 @@ def main():
     ax_age = fig.add_subplot(gs[1, 1])
 
     # (a) Best-track Johnson CMD.  Restrict to the fitted age interval.
-    # Grey points are the best-age models returned by all trial tracks; the
-    # complete history was retained only for the final best track.
+    # Grey points are the best-age models returned by all trial tracks.
+    # The full history is plotted for the track in archive/*_dynamic_best.
     for component in ("A", "B"):
         results = finite_rows(
             data[component]["results"], "B_minus_V", "M_V", "alpha", "chi2"

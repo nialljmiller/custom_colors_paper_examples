@@ -142,7 +142,7 @@ rows = [
 ]
 
 df = pd.DataFrame(rows)
-out = "published_photometry.csv"
+out = "published_photometry_literature.csv"
 df.to_csv(out, index=False)
 print(f"Wrote {out} with {len(df)} rows and {len(df.columns)} columns")
 print()

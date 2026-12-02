@@ -2,17 +2,11 @@
 """
 Run a small FN Lyr RSP+Colors parameter grid.
 
-Run 4: eddy-viscosity (RSP_alfam) sweep.
-
-Stellar parameters (Teff, L) and kick are FIXED at the best converged
-model from run 3 (T6700/L47.7/kick40, A ~= 0.95, period err ~1.2%).
-The only axis varied here is RSP_alfam, the RSP eddy viscosity.
-
-Rationale: T/L is exhausted as an amplitude lever -- going hotter buys
-amplitude but pushes the period match the wrong way. Lowering alfam
-raises the saturation amplitude at FIXED period, and is the same knob
-governing the shock/shoulder damping. alfam=0.25 is the standard RSP
-default and serves as the control: it must reproduce the run-3 amplitude.
+As set here (TRIALS and RESULTS_DIR), it runs the RSP_gammar sweep at
+T6700/L47.7/kick40/alfam0.15 and writes fn_lyr_grid_gammar/. The grids in
+fn_lyr_grid_first_pass/, fn_lyr_grid/, fn_lyr_grid_alfam/ and
+fn_lyr_grid_alfat/ were run with this script using other trial lists;
+each run folder keeps the inlist that was used.
 
 This script:
   - edits inlist_rsp_RR_Lyrae
@@ -21,8 +15,7 @@ This script:
   - measures late-cycle Kepler amplitude, period, and convergence
   - writes a summary CSV
 
-Use from:
-  ~/MESA/MESA_Colors_Tests/rsp_RR_Lyrae/FN_Lyr
+Run from the FN_Lyr folder (after ./mk).
 """
 
 from __future__ import annotations
@@ -130,12 +123,12 @@ def set_inlist(trial: Trial) -> None:
     s = re.sub(r"^\s*load_model_filename\s*=.*\n", "", s, flags=re.MULTILINE)
     s = re.sub(r"^\s*saved_model_name\s*=.*\n", "", s, flags=re.MULTILINE)
 
-    # Stellar parameters (held fixed at the anchor, but still written
+    # Stellar parameters (held at the anchor, but still written
     # explicitly so the inlist is self-documenting per run).
     s = replace_or_insert(s, r"^\s*RSP_Teff\s*=.*$", f"   RSP_Teff = {trial.teff:.0f}d0")
     s = replace_or_insert(s, r"^\s*RSP_L\s*=.*$", f"   RSP_L = {trial.lum:.4g}d0")
 
-    # Kick (held fixed).
+    # Kick (held constant).
     s = replace_or_insert(
         s,
         r"^\s*RSP_kick_vsurf_km_per_sec\s*=.*$",

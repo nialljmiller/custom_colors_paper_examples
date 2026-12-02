@@ -6,7 +6,6 @@
       pre_ms_T_c = 9d5
 
       ! astero writes the best model data for each trial track itself.
-      ! Do not retain the example test-suite final.mod contract.
       save_model_when_terminate = .false.
 
       change_initial_net = .true. ! switch nuclear reaction network
@@ -48,7 +47,7 @@
       ! Runtime synthetic photometry for the astero objective.
       use_colors = .true.
 
-      ! Begin with the known-working Johnson filters. At 10 pc, the
+      ! Johnson B and V filters. At 10 pc, the
       ! resulting B and V history columns are absolute magnitudes.
       instrument = 'data/colors_data/filters/Generic/Johnson'
       stellar_atm = 'data/colors_data/stellar_models/Kurucz2003all/'
@@ -73,7 +72,7 @@
       trace_history_value_name(1) = 'rel_E_err'
       trace_history_value_name(2) = 'log_rel_run_E_err'
 
-      ! Extended diagnostic age range.  The search objective is evaluated
+      ! The search objective is evaluated
       ! over 2--12 Gyr in the astero search-controls inlist.
       max_model_number = 12000
       max_age = 12d9

@@ -26,15 +26,13 @@ Objective for each evaluation:
        offset against the binned FN Lyr curve, return RMS residual
        + soft period penalty + soft amplitude guard.
 
-Every evaluation is appended to optimize_log.csv -- that log is the paper
-artifact showing Colors driving convergence onto a real dataset. The best
-run's history.data and inlist are copied to optimize_best/.
+Every evaluation is appended to optimize_log.csv. The best run's
+history.data and inlist are copied to optimize_best/.
 
-Run from:
-    ~/MESA/MESA_Colors_Tests/rsp_RR_Lyrae/FN_Lyr
+Run from the FN_Lyr folder (after ./mk).
 
 Usage:
-    # fast / rough (write the section today, rerun longer afterwards)
+    # fast
     python optimize_fn_lyr.py --mode fast | tee optimize_fn_lyr_fast.log
 
     # production (overnight; final numbers)
@@ -76,9 +74,9 @@ BEST_DIR.mkdir(exist_ok=True)
 
 
 # ----------------------------------------------------------------------------
-# Fixed (non-optimized) parameters
+# Parameters held constant (not optimized)
 # ----------------------------------------------------------------------------
-# kick is a seed, not a fit parameter -- fixed at the value that settled
+# kick is a seed, not a fit parameter -- held at the value that settled
 # fastest in stage 1. alfat/gammar were swept and rejected (alfat does nothing
 # to the waveform; gammar amplifies and destabilizes), so set_inlist forces
 # BOTH to 0 every eval. This matters: the working inlist may carry a leftover
@@ -96,7 +94,7 @@ FIXED_Z = 0.0004
 # quantity, ~exact) and metallicity (from the Fourier phi31 relation, largely
 # independent of the amplitude/shape we fit). These anchor the fit. The
 # published M, L, Teff (Nemec et al. 2011, Tables 4 & 6) are derived from the
-# same light curve via empirical Fourier calibrations, so we do NOT fix them
+# same light curve via empirical Fourier calibrations, so they are not held constant
 # as inputs -- we let them float within their measured ranges and report where
 # the converged fit lands relative to the Nemec central values. The claim is
 # then "fitting the Kepler waveform recovers M, L, Teff consistent with the
@@ -123,8 +121,8 @@ class Param:
 # KW01/S06 Kp&V estimates, L spans puls->evol), each padded by a hair so the
 # simplex can sit fully inside the measured box rather than on its edge. alfam
 # is the one genuinely free convective parameter (not measured) and carries a
-# physical RRab range. The seed is placed INSIDE the measured box -- NOT at the
-# old grid basin (T6700), which was hotter and heavier than FN Lyr actually is.
+# physical RRab range. The seed is placed inside the measured box, below the
+# grid basin at T6700.
 PARAMS = [
     Param("teff",  6470.0, 6570.0, 6545.0),   # measured 6482-6559; seed high side
     Param("lum",     40.0,   56.0,   42.0),    # L(puls)->L(evol); seed LOW: period
@@ -197,7 +195,7 @@ def set_inlist(teff: float, lum: float, alfam: float, mass: float, periods: int,
     s = replace_or_insert(s, r"^\s*RSP_Teff\s*=.*$", f"   RSP_Teff = {teff:.0f}d0")
     s = replace_or_insert(s, r"^\s*RSP_L\s*=.*$", f"   RSP_L = {lum:.5g}d0")
 
-    # Kick (fixed seed).
+    # Kick (constant seed).
     s = replace_or_insert(
         s, r"^\s*RSP_kick_vsurf_km_per_sec\s*=.*$",
         f"   RSP_kick_vsurf_km_per_sec = {FIXED_KICK:.4g}d0",
@@ -213,7 +211,7 @@ def set_inlist(teff: float, lum: float, alfam: float, mass: float, periods: int,
         s = replace_or_insert(s, r"^\s*RSP_alfam\s*=.*$", f"   RSP_alfam = {alfam:.5g}d0",
                               anchor=z_anchor)
 
-    # Fixed convective terms (swept and rejected in stage 1).
+    # Convective terms held constant (swept in stage 1).
     alfam_anchor = f"RSP_alfam = {alfam:.5g}d0"
     if "RSP_alfat" in s:
         s = replace_or_insert(s, r"^\s*RSP_alfat\s*=.*$", f"   RSP_alfat = {FIXED_ALFAT:.4g}d0")
@@ -485,7 +483,7 @@ def objective(norm, cfg, obs_phase, obs_mag):
             f"amp_last10_median={amp_med:.5f} (frac {amp_med/OBS_AMP:.4f})\n"
             f"vmax_cs_last={vmax:.4f}\nbest_cycle={cyc}\nRMS={rms:.5f}\nobjective={obj:.5f}\n"
         )
-        print(f"    *** new best: obj={obj:.5f} (saved to {BEST_DIR}/) ***", flush=True)
+        print(f"    *** best so far: obj={obj:.5f} (saved to {BEST_DIR}/) ***", flush=True)
 
     return obj
 

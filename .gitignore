@@ -7,6 +7,7 @@ build/
 make/
 input_data/
 *.data
+*.data.gz
 *.mod
 *.smod
 *.o
@@ -15,7 +16,13 @@ star
 *.h5
 *.parquet
 *.fits
+*.track
 *.mp4
 *.gif
+*.png
+MANIFEST.tsv
+alpha_cen/alpha_cen_*/archive/*/alpha_cen_*_colors_msg_comparison.csv
+alpha_cen/alpha_cen_b/archive/alpha_cen_b_dynamic_best/alpha_cen_b_msg_track.csv
+rr_lyrae/FN_Lyr/FN_Lyr_KIC6936115_kepler_lc.csv
 .mesa_temp_cache/
 __pycache__/

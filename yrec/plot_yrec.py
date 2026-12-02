@@ -1,7 +1,7 @@
 """
 plot_yrec.py
 ============
-Plotting script for the YREC SPOTS section of the MESA Colors paper.
+Plotting functions for the YREC SPOTS section of the Custom Colors paper.
 
 Three figure functions:
 
@@ -9,7 +9,8 @@ Three figure functions:
   make_amplitude_grid      — amplitude vs f_spot, one filter, multiple masses
   make_amplitude_multifilter — amplitude vs f_spot, one mass, multiple filters
 
-Paths — edit the block at the bottom before running.
+Run from the yrec folder. make_yrec_figs.py makes the two paper figures;
+the block at the bottom makes these and other variants in figures/.
 """
 
 from __future__ import annotations
@@ -388,7 +389,7 @@ def make_amplitude_figure(
     sm.set_array([])
     fig.colorbar(sm, cax=cax, pad=0.0).set_label(r'$M\;(M_\odot)$', fontsize=8)
  
-    # ---- Bottom panel: one line per filter, mass fixed ----
+    # ---- Bottom panel: one line per filter, one mass ----
     for fname in filters_to_show:
         pts = []
         for fspot in fspot_vals:
@@ -447,8 +448,8 @@ def _mass_fspot_to_stem(mass: float, fspot: float) -> str:
  
 if __name__ == "__main__":
  
-    TRACK_DIR  = Path('/home/njm/MESA/MESA_Colors_Tests/YREC/')
-    OUTPUT_DIR = Path('/home/njm/MESA/MESA_Colors_Tests/YREC/figures/')
+    TRACK_DIR  = Path('./')
+    OUTPUT_DIR = Path('figures/')
     OUTPUT_DIR.mkdir(exist_ok=True)
  
     setup_style()

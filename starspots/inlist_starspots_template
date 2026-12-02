@@ -38,7 +38,7 @@
    fspot = 0.34d0
    xspot = 0.85d0
    
-   ! MLT prescription - CRITICAL FOR FIGURE 15
+   ! MLT prescription (as in MESA VI Figure 15)
    mixing_length_alpha = 1.95
    MLT_option = 'Henyey'
    
@@ -69,8 +69,8 @@
 
 &colors
    use_colors = .true.
-   stellar_atm = '/home/njm/SED_Tools/data/stellar_models/bt-settl/'
-   instrument = '/home/njm/SED_Tools/data/filters/LSST/LSST'
+   stellar_atm = '../input_data/stellar_models/bt-settl_2600-7000K_alpha0/'
+   instrument = '../input_data/filters/LSST/LSST'
    distance = 3.0857d19
    mag_system = 'AB'
    colors_results_directory = 'LOGS_PLACEHOLDER/SED'

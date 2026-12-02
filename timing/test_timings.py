@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-timing_benchmark.py
-===================
+test_timings.py
+===============
 Benchmarks the wall-clock overhead of every user-facing MESA colors
 configuration against a no-colors baseline.
 
 Each test runs the same stellar evolution model (7 M☉, pre-MS → ZAMS)
-for a fixed number of timesteps.  Wall times are measured, normalised
+for a set number of timesteps.  Wall times are measured, normalised
 to the baseline, and summarised in a formatted terminal table and a
 set of publication-quality plots saved to ``test_results/timing/``.
 
@@ -22,7 +22,7 @@ Configurations tested
   colors_full       – make_csv + sed_per_model + newton_step (everything on)
 
 Run from the custom_colors test suite directory:
-    python3 python_helpers/timing_benchmark.py
+    python3 python_helpers/test_timings.py
 
 Requirements
 ------------
@@ -62,8 +62,6 @@ if not MESA_DIR:
 # =============================================================================
 
 # Number of converged timesteps each run must complete before timing stops.
-# 60 steps gives ~30–90 s per config on a modern workstation, which is long
-# enough to average out startup noise while keeping the full suite tractable.
 N_STEPS = 1000
 
 # Wall-clock timeout per run (seconds).  Must be >> expected run time.
@@ -352,7 +350,7 @@ def run_config(label: str, params: dict) -> dict:
         )
 
         if steps == 0 or failed:
-            print("  [DEBUG] MESA output (last 40 lines):")
+            print("  MESA output (last 40 lines):")
             for line in output.splitlines()[-40:]:
                 print("    " + line)
 

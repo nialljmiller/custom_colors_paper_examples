@@ -48,10 +48,10 @@
 
 &colors
 
-      ! Runtime synthetic photometry for the astero objective.
+      ! Runtime synthetic photometry.
       use_colors = .true.
 
-      ! Begin with the known-working Johnson filters. At 10 pc, the
+      ! Johnson B and V filters. At 10 pc, the
       ! resulting B and V history columns are absolute magnitudes.
       instrument = 'data/colors_data/filters/Generic/Johnson'
       stellar_atm = 'data/colors_data/stellar_models/Kurucz2003all/'
@@ -59,8 +59,8 @@
       distance = 3.0857d19
       mag_system = 'Vega'
 
-      ! A search evaluates many models and tracks; do not write an SED
-      ! CSV for every evaluation. Magnitudes are still added to history.
+      ! Do not write an SED CSV for every model. Magnitudes are still
+      ! added to history.
       make_csv = .false.
       sed_per_model = .false.
       colors_results_directory = 'SED_alpha_cen_b'
@@ -76,7 +76,7 @@
       trace_history_value_name(1) = 'rel_E_err'
       trace_history_value_name(2) = 'log_rel_run_E_err'
 
-      ! Fixed-parameter continuation with CAP18 and TP-AGB safety stops.
+      ! Continuation at constant alpha_MLT and mass, with Teff, log g, TP-AGB and age stops.
       max_model_number = -1
       max_age = 30d9
       Teff_lower_limit = 3600d0
@@ -104,8 +104,8 @@
       mesh_delta_coeff = 0.5
 
       ! controls for output
-      ! Avoid writing hundreds of restart/profile files for every trial track.
-      photo_interval = 50 ! retain restart checkpoints during long validation runs
+      ! Restart photos every 50 models.
+      photo_interval = 50
       profile_interval = 1000000
       history_interval = 1
       terminal_interval = 10

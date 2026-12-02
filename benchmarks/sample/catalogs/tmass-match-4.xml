@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<VOTABLE version="1.3"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+    xmlns:stc="http://www.ivoa.net/xml/STC/v1.30">
+    <RESOURCE type="results">
+        <LINK title="gaiadr3.tmass_psc_xsc_best_neighbour" content-role="doc" href="https://doi.org/10.17876/gaia/dr.3/40"/>
+        <INFO name="QUERY_STATUS" value="OK" />
+        <INFO name="QUERY" value="SELECT source_id,original_ext_source_id,angular_distance,number_of_neighbours,number_of_mates,xm_flag FROM gaiadr3.tmass_psc_xsc_best_neighbour WHERE source_id IN (6904703228801028864,702343774145932544,704967037090946688,746545172372256384,757565233820538752,779106556394253824,798068905726303232,823773494718931968,841920040781646080,853819947756949120,95652018353917056,96331172942614528)" />
+        <INFO name="QUERY_LANGUAGE" value="adql-2.1" />
+        <INFO name="SOURCE" value="gaiadr3.tmass_psc_xsc_best_neighbour" />
+        <TABLE name="gaia_user_anonymous.2026-12-01-01-08-14-078034">
+                <FIELD name="source_id" ucd="meta.id;meta.main;meta.ref" ID="datalinkID" datatype="long"> <DESCRIPTION>Unique Gaia source identifier</DESCRIPTION> </FIELD>
+                <FIELD name="original_ext_source_id" ucd="meta.id.cross" arraysize="80" datatype="char"> <DESCRIPTION>Original External Catalogue source identifier</DESCRIPTION> </FIELD>
+                <FIELD name="angular_distance" unit="arcsec" ucd="pos.angDistance" datatype="float"> <DESCRIPTION>Angular Distance between the two sources</DESCRIPTION> </FIELD>
+                <FIELD name="number_of_neighbours" ucd="meta.number" datatype="short"> <DESCRIPTION>Number of neighbours in External Catalogue</DESCRIPTION> </FIELD>
+                <FIELD name="number_of_mates" ucd="meta.number" datatype="short"> <DESCRIPTION>Number of mates in Gaia Catalogue</DESCRIPTION> </FIELD>
+                <FIELD name="xm_flag" ucd="meta.code.status" datatype="short"> <DESCRIPTION>Cross-match algorithm flag</DESCRIPTION> </FIELD>
+            <DATA>
+                <TABLEDATA><TR><TD>95652018353917056</TD><TD>01445582+2004592</TD><TD>0.07450521</TD><TD>1</TD><TD>0</TD><TD>8</TD></TR><TR><TD>96331172942614528</TD><TD>01422977+2016073</TD><TD>0.20280457</TD><TD>1</TD><TD>0</TD><TD>8</TD></TR><TR><TD>702343774145932544</TD><TD>09210335+3423332</TD><TD>0.26909328</TD><TD>1</TD><TD>0</TD><TD>8</TD></TR><TR><TD>704967037090946688</TD><TD>08523579+2819509</TD><TD>0.13289745</TD><TD>1</TD><TD>0</TD><TD>8</TD></TR><TR><TD>746545172372256384</TD><TD>10010072+3155262</TD><TD>0.25032842</TD><TD>1</TD><TD>0</TD><TD>8</TD></TR><TR><TD>757565233820538752</TD><TD>11182874+3305393</TD><TD>0.11596105</TD><TD>1</TD><TD>0</TD><TD>8</TD></TR><TR><TD>779106556394253824</TD><TD>11093979+4429544</TD><TD>0.24063995</TD><TD>1</TD><TD>0</TD><TD>8</TD></TR><TR><TD>798068905726303232</TD><TD>09353959+3548366</TD><TD>0.34598166</TD><TD>1</TD><TD>0</TD><TD>8</TD></TR><TR><TD>823773494718931968</TD><TD>10112218+4927153</TD><TD>0.34976617</TD><TD>1</TD><TD>0</TD><TD>8</TD></TR><TR><TD>841920040781646080</TD><TD>11465561+5537416</TD><TD>0.15890792</TD><TD>1</TD><TD>0</TD><TD>8</TD></TR><TR><TD>853819947756949120</TD><TD>10303759+5558501</TD><TD>0.25941822</TD><TD>1</TD><TD>0</TD><TD>8</TD></TR><TR><TD>6904703228801028864</TD><TD>20322369-0951120</TD><TD>0.22452353</TD><TD>1</TD><TD>0</TD><TD>8</TD></TR>
+                </TABLEDATA>
+            </DATA>
+        </TABLE>
+    </RESOURCE>
+    <RESOURCE type="meta" utype="adhoc:service">
+        <PARAM name="standardID" datatype="char" arraysize="*" value="ivo://ivoa.net/std/DataLink#links-1.0" />
+        <PARAM name="accessURL" datatype="char" arraysize="*" value="https://gaia.aip.de/datalink/links" />
+        <GROUP name="inputParams">
+            <PARAM name="ID" datatype="char" arraysize="*" value="" ref="datalinkID"/>
+        </GROUP>
+    </RESOURCE>
+</VOTABLE>

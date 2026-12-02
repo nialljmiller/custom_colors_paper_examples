@@ -8,7 +8,7 @@ import tempfile
 from pathlib import Path
 
 MSG = Path(os.environ["MSG_DIR"])
-MESA = Path("/home/njm/MESA/mesa_filter_interp_leak_fix")
+MESA = Path(os.environ["MESA_DIR"])
 SOURCE = MESA / "data/colors_data/stellar_models/Kurucz2003all"
 OUT = Path(__file__).resolve().parent / "kurucz2003_colors"
 SPECINTS = OUT / "specints"

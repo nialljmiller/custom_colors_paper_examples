@@ -8,7 +8,7 @@
 ! remove '!' to restore a column.
 
 ! if you have a situation where you want a non-standard set of columns,
-! make a copy of this file, edit as desired, and give the new filename in your inlist
+! make a copy of this file, edit as desired, and give the name of the copy in your inlist
 ! as history_columns_file.   if you are just adding columns, you can 'include' this file,
 ! and just list the additions in your file.   note: to include the standard default
 ! version, use include '' -- the 0 length string means include the default file.

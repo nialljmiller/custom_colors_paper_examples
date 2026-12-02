@@ -1,12 +1,14 @@
 numpy
 scipy
 pandas
+pyarrow
 matplotlib
 astropy
 h5py
 mesa_reader
-sed-model
-# optional: MSG comparison (App. H) and data download scripts
+sed-model==0.4.9
+# The paper figures were made with Matplotlib 3.10.8 or 3.11.2.
+# optional: MSG comparison (Appendix E) and data download scripts
 # pymsg
 # astroquery
 # lightkurve

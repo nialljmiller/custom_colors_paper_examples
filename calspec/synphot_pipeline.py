@@ -25,17 +25,17 @@ from astropy.io import fits
 
 from sed_model.cc_api import cc_api as f  # Fortran kernels
 
-VEGA_SED = "/home/njm/MESA/mesa/data/colors_data/stellar_models/vega_flam.csv"
+VEGA_SED = "../input_data/stellar_models/vega_flam.csv"
 
 FILTERS = [
-    ("G",         "G",         "/home/njm/MESA/mesa/data/colors_data/filters/GAIA/GAIA/G.dat"),
-    ("Gbp",       "Gbp",       "/home/njm/MESA/mesa/data/colors_data/filters/GAIA/GAIA/Gbp.dat"),
-    ("Grp",       "Grp",       "/home/njm/MESA/mesa/data/colors_data/filters/GAIA/GAIA/Grp.dat"),
-    ("J_2mass",   "J_2mass",   "/home/njm/SED_Tools/data/filters/2MASS/2MASS/J.dat"),
-    ("H_2mass",   "H_2mass",   "/home/njm/SED_Tools/data/filters/2MASS/2MASS/H.dat"),
-    ("Ks_2mass",  "Ks_2mass",  "/home/njm/SED_Tools/data/filters/2MASS/2MASS/Ks.dat"),
-    ("V",         "V",         "/home/njm/MESA/mesa/data/colors_data/filters/Generic/Johnson/V.dat"),
-    ("B",         "B",         "/home/njm/MESA/mesa/data/colors_data/filters/Generic/Johnson/B.dat"),
+    ("G",         "G",         "../input_data/filters/GAIA/GAIA/G.dat"),
+    ("Gbp",       "Gbp",       "../input_data/filters/GAIA/GAIA/Gbp.dat"),
+    ("Grp",       "Grp",       "../input_data/filters/GAIA/GAIA/Grp.dat"),
+    ("J_2mass",   "J_2mass",   "../input_data/filters/2MASS/2MASS/J.dat"),
+    ("H_2mass",   "H_2mass",   "../input_data/filters/2MASS/2MASS/H.dat"),
+    ("Ks_2mass",  "Ks_2mass",  "../input_data/filters/2MASS/2MASS/Ks.dat"),
+    ("V",         "V",         "../input_data/filters/Generic/Johnson/V.dat"),
+    ("B",         "B",         "../input_data/filters/Generic/Johnson/B.dat"),
 ]
 
 RELIABLE_FOR_ALL_BANDS = {

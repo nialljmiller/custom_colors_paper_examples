@@ -1,0 +1,33 @@
+White dwarf Gaia-locus comparison
+===================================
+
+Gaia input:       sample_linecut_100pc.parquet
+MESA history:     LOGS_wd_cool/history.data
+Gaia selection:   CMD window only; no wd_prob column present
+Model reference:  median mg
+Magnitude bins:   9 <= M_G <= 15, width 1 mag
+
+Bins compared:                    6
+Gaia WD points selected:          13,770
+Gaia WD points used in bins:      13,474
+Compared M_G range:               9.00--15.00
+Model M_G range:                  9.017--14.962
+
+median |Delta(G_BP-G_RP)|:        0.0180 mag
+mean |Delta(G_BP-G_RP)|:          0.0315 mag
+RMS Delta(G_BP-G_RP):             0.0400 mag
+max |Delta(G_BP-G_RP)|:           0.0730 mag
+weighted mean |Delta|:            0.0350 mag
+weighted RMS Delta:               0.0452 mag
+
+Paper-ready sentence:
+Across $M_G = 9$--$15$, the binned Gaia white-dwarf locus and the $0.6\,M_\odot$ DA Colors track differ by a median absolute color offset of $0.018$ mag, with an RMS offset of $0.040$ mag and a maximum bin-wise offset of $0.073$ mag.
+
+Bin table:
+ M_G_lo  M_G_hi  M_G_mid  M_G_median_gaia  M_G_reference  N_gaia  N_gaia_used  gaia_bp_rp_median  gaia_bp_rp_mad  model_bp_rp  delta_bp_rp_model_minus_gaia  abs_delta_bp_rp
+ 9.0000 10.0000   9.5000           9.7114         9.7114      25           24            -0.4201          0.0769      -0.4422                       -0.0221           0.0221
+10.0000 11.0000  10.5000          10.7285        10.7285     310          291            -0.2637          0.0551      -0.2766                       -0.0129           0.0129
+11.0000 12.0000  11.5000          11.5816        11.5816    1189         1163            -0.0798          0.1167      -0.0659                        0.0139           0.0139
+12.0000 13.0000  12.5000          12.5813        12.5813    2066         1989             0.1966          0.1404       0.2541                        0.0575           0.0575
+13.0000 14.0000  13.5000          13.5974        13.5974    3900         3762             0.4988          0.1510       0.5718                        0.0730           0.0730
+14.0000 15.0000  14.5000          14.5412        14.5412    6280         6245             0.9299          0.2276       0.9398                        0.0098           0.0098

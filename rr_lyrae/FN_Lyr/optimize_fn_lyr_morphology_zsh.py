@@ -7,8 +7,8 @@ effect on the shock: vmax/cs stayed pinned at 7.7-8.1 across cq=4.98-6.48,
 and all morphology improvement came from Teff/L drifting upward. cq is
 therefore dropped here and replaced with RSP_zsh, the shock onset threshold
 (default 0.1) -- this gates WHEN artificial viscosity switches on, which is
-the more likely lever if the shock is triggering at the wrong compression
-phase rather than being under-damped once triggered.
+the parameter that sets the compression phase at which the shock is
+triggered, rather than how strongly it is damped once triggered.
 
 Free parameters
 ---------------
@@ -19,8 +19,8 @@ Free parameters
 
 Seeded at the stage-1 eval-23 basin (best objective: 0.05576).
 
-Fixed
------
+Held constant
+-------------
   RSP_mass = 0.65, kick = 40, alfat = 0, gammar = 0, RSP_cq = 4.0 (default),
   Z = 0.0004
 
@@ -34,8 +34,7 @@ Usage
   python optimize_fn_lyr_morphology_zsh.py --mode production | tee opt_morph_zsh_prod.log
   python optimize_fn_lyr_morphology_zsh.py --mode production --resume | tee -a opt_morph_zsh_prod.log
 
-Run from:
-  ~/MESA/MESA_Colors_Tests/rsp_RR_Lyrae/FN_Lyr
+Run from the FN_Lyr folder (after ./mk).
 """
 
 from __future__ import annotations
@@ -69,7 +68,7 @@ BEST_DIR = Path("optimize_morph_zsh_best")
 BEST_DIR.mkdir(exist_ok=True)
 
 # ---------------------------------------------------------------------------
-# Fixed parameters
+# Parameters held constant
 # ---------------------------------------------------------------------------
 FIXED_MASS   = 0.65
 FIXED_KICK   = 40.0
@@ -194,7 +193,7 @@ def set_inlist(zsh: float, alfam: float, teff: float, lum: float, cfg: dict) -> 
     s = replace_or_insert(s, r"^\s*RSP_cq\s*=.*$",
                           f"   RSP_cq = {FIXED_CQ:.4f}d0", anchor=gammar_anchor)
 
-    # RSP_zsh: the new morphology lever, stage 2.
+    # RSP_zsh: morphology parameter for stage 2.
     cq_anchor = f"RSP_cq = {FIXED_CQ:.4f}d0"
     s = replace_or_insert(s, r"^\s*RSP_zsh\s*=.*$",
                           f"   RSP_zsh = {zsh:.5f}d0", anchor=cq_anchor)
@@ -440,7 +439,7 @@ def objective(norm_x: np.ndarray, cfg: dict,
             f"vmax_cs_last={vmax:.4f}\n"
             f"shape_rms={shape_rms:.5f}\nobjective={obj:.5f}\n"
         )
-        print(f"    *** new best: obj={obj:.5f} -> {BEST_DIR}/ ***", flush=True)
+        print(f"    *** best so far: obj={obj:.5f} -> {BEST_DIR}/ ***", flush=True)
 
     return obj
 
@@ -486,7 +485,7 @@ def main():
     print(f"Free params: {[p.name for p in PARAMS]}", flush=True)
     print(f"Seeds: zsh={PARAMS[0].seed}  alfam={PARAMS[1].seed}  "
           f"teff={PARAMS[2].seed}  lum={PARAMS[3].seed}", flush=True)
-    print(f"Fixed: cq={FIXED_CQ} (RSP default; stage 1 found no effect)",
+    print(f"Held constant: cq={FIXED_CQ} (RSP default)",
           flush=True)
 
     obs       = get_obs()

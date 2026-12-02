@@ -5,8 +5,6 @@
 !   x_integer_ctrl(3) = 8       -> consecutive stable periods required
 !   x_integer_ctrl(4) = 600     -> hard maximum completed periods
 !   x_ctrl(2)        = 1d-3     -> stability threshold on abs(rsp_GREKM)
-!
-! The old expected-period check has deliberately been removed.
 
 &star_job
       show_log_description_at_start = .false.
@@ -45,8 +43,7 @@
       max_model_number = 4000000
       use_gold2_tolerances = .true.
 
-      ! RR Lyrae-like RSP model.  Do not tune to an observed period here;
-      ! this is a stable Colors demonstration model, not a period-fit model.
+      ! RR Lyrae RSP model parameters.
       RSP_mass = 0.65d0
       RSP_Teff = 6600d0
       RSP_L = 50d0

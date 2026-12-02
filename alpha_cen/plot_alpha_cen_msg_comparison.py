@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Compare Custom Colors and MSG photometry along Alpha Cen tracks.
+"""Make fig_alpha_cen_msg_comparison.pdf and print the MSG minus Custom Colors statistics.
 
-Run from ~/MESA/alpha_cen_colors, or pass that directory with --root.
+--root is the directory that holds alpha_cen_a/ and alpha_cen_b/.
 """
 
 from argparse import ArgumentParser

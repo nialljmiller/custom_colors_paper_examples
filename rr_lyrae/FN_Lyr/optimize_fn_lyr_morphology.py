@@ -14,8 +14,8 @@ Free parameters
   RSP_Teff   strip position                    [6600, 6850]  seed 6700
   RSP_L      luminosity                        [42.0, 54.0]  seed 47.7
 
-Fixed
------
+Held constant
+-------------
   RSP_mass = 0.65, kick = 40, alfat = 0, gammar = 0, Z = 0.0004
 
 Objective (per evaluation)
@@ -40,8 +40,7 @@ Usage
   # resume from best logged evals
   python optimize_fn_lyr_morphology.py --mode production --resume | tee -a opt_morph_prod.log
 
-Run from:
-  ~/MESA/MESA_Colors_Tests/rsp_RR_Lyrae/FN_Lyr
+Run from the FN_Lyr folder (after ./mk).
 """
 
 from __future__ import annotations
@@ -75,7 +74,7 @@ BEST_DIR = Path("optimize_morph_best")
 BEST_DIR.mkdir(exist_ok=True)
 
 # ---------------------------------------------------------------------------
-# Fixed parameters
+# Parameters held constant
 # ---------------------------------------------------------------------------
 FIXED_MASS   = 0.65
 FIXED_KICK   = 40.0
@@ -196,7 +195,7 @@ def set_inlist(cq: float, alfam: float, teff: float, lum: float, cfg: dict) -> N
     s = replace_or_insert(s, r"^\s*RSP_gammar\s*=.*$",
                           f"   RSP_gammar = {FIXED_GAMMAR:.1f}d0", anchor=alfat_anchor)
 
-    # RSP_cq: the new morphology lever. Default 4.0; not usually set in inlist.
+    # RSP_cq: morphology parameter. Default 4.0; not usually set in inlist.
     gammar_anchor = f"RSP_gammar = {FIXED_GAMMAR:.1f}d0"
     s = replace_or_insert(s, r"^\s*RSP_cq\s*=.*$",
                           f"   RSP_cq = {cq:.4f}d0", anchor=gammar_anchor)
@@ -458,7 +457,7 @@ def objective(norm_x: np.ndarray, cfg: dict,
             f"vmax_cs_last={vmax:.4f}\n"
             f"shape_rms={shape_rms:.5f}\nobjective={obj:.5f}\n"
         )
-        print(f"    *** new best: obj={obj:.5f} -> {BEST_DIR}/ ***", flush=True)
+        print(f"    *** best so far: obj={obj:.5f} -> {BEST_DIR}/ ***", flush=True)
 
     return obj
 

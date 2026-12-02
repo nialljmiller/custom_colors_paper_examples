@@ -8,7 +8,7 @@
 ! remove '!' to restore a column.
 
 ! if you have a situation where you want a non-standard set of columns,
-! make a copy of this file, edit as desired, and give the new filename in your inlist
+! make a copy of this file, edit as desired, and give the name of the copy in your inlist
 ! as profile_columns_file.   if you are just adding columns, you can 'include' this file,
 ! and just list the additions in your file.   note: to include the standard default
 ! version, use include '' -- the 0 length string means include the default file.
@@ -92,7 +92,7 @@
    pressure_scale_height ! in Rsun units
    gradT ! mlt value for required temperature gradient dlnT/dlnP
    gradr ! dlnT/dlnP required for purely radiative transport
-   !dv_dt ! time derivative of velocity at fixed mass coordinate (Lagrangian)
+   !dv_dt ! time derivative of velocity at constant mass coordinate (Lagrangian)
    !accel_div_grav ! dv_dt/grav  --  only if v_flag is true.  0 otherwise.
    mass ! m/Msun. mass coordinate of outer boundary of cell.
    mmid ! mass at midpoint of cell (average of mass coords of the cell boundaries)  Msun units.

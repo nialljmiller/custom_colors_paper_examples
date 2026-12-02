@@ -44,8 +44,7 @@
       x_integer_ctrl(1) = 2          ! 2 = run Colors for N additional periods
       x_integer_ctrl(5) = 100        ! number of additional completed periods
 
-      ! Fast but still phase-resolved.  With history_interval=1 and per-model
-      ! SED writing this will create a lot of files; see notes in the answer.
+      ! Phase-resolved output: history_interval = 1 and one SED file per model.
       RSP_target_steps_per_cycle = 100
       RSP_max_dt = 600d0
       RSP_kick_vsurf_km_per_sec = 0.0d0
@@ -67,10 +66,10 @@
 &colors
       use_colors = .true.
 
-      instrument = '/home/njm/SED_Tools/data/filters/Roman/WFI'
+      instrument = '../input_data/filters/Roman/WFI'
       mag_system = 'AB'
       vega_sed = 'data/colors_data/stellar_models/vega_flam.csv'
-      stellar_atm = '/home/njm/SED_Tools/data/stellar_models/Kurucz2003all/'
+      stellar_atm = '../input_data/stellar_models/Kurucz2003all/'
 
       ! 10 pc, so the reported magnitudes are absolute magnitudes.
       distance = 3.0857d19

@@ -13,9 +13,9 @@ magnitude offset (the observed curve is relative Kepler magnitude). No
 amplitude rescaling or shape warping is applied -- the shape is set by the
 physics of the converged RSP limit cycle.
 
-Usage:
+Usage (paper figure fig_fn_lyr_fit.pdf, reported model):
     python plot_fn_lyr_fit.py \
-        --history optimize_best/history.data \
+        --history fn_lyr_grid_alfat/T6700_L47p7_kick40_alfam0p15_alfat0p010/history.data \
         --obs FN_Lyr_KIC6936115_kepler_binned.csv \
         --out figures/fig_fn_lyr_fit.pdf
 
@@ -57,7 +57,6 @@ def read_history(path: Path) -> pd.DataFrame:
 def get_mag_col(h: pd.DataFrame) -> str:
     for c in ("Kepler", "K"):
         if c in h.columns:
-            print(h.columns)
             return c
     cand = [c for c in h.columns if "kepler" in c.lower() or c.lower() in {"kp", "kplr"}]
     if cand:

@@ -1,140 +1,67 @@
-.. _5M_cepheid_blue_loop:
+*********
+Blue loop
+*********
 
-***********************************
-MESA Colors Demo: Blue Loop
-***********************************
+A 5 |Msun| star (Z = 0.008, Y = 0.256, scaled-solar mixture) evolved through core
+helium burning, including the blue loop, with Custom Colors LSST ugrizy photometry
+(AB magnitudes at 10 pc, Kurucz2003all atmosphere grid) written at every step.
+The run uses the MESA pre-release with Custom Colors (commit de84c60fd).
 
-Overview
+Contents
 ========
 
-This test case demonstrates MESA Colors' ability to track large-amplitude chromatic changes
-during a blue loop evolutionary phase. A 5 |Msun| intermediate-mass star undergoes a ~2000 K
-effective temperature excursion at nearly constant luminosity during core helium burning,
-producing dramatic color evolution across optical and near-infrared passbands.
+``inlist``, ``inlist_cepheid_blue_loop_header``, ``inlist_cepheid_blue_loop``
+    Controls for the core helium burning run (5 |Msun|, termination at central
+    helium mass fraction 1e-4, one history row per step).
+``inlist_start``, ``inlist_start_header``
+    Controls for building the starting model at the onset of core helium burning.
+``standard_start.mod``
+    The starting model of the run in ``LOGS/`` (model 1857, age 98.86 Myr).
+``src/``, ``Makefile``, ``rn``, ``rn1``, ``re``
+    Standard MESA work-directory files.
+``history_columns.list``, ``profile_columns.list``
+    Output column lists.
+``LOGS/history.data``
+    The run: models 1858 to 2205 (348 rows), with the u g r i z y columns.
+``SED/<band>_SED.csv``
+    SED and filter curve of the final model, written by Custom Colors.
+``plot_blueloop_figs.py``
+    Makes the paper figures from ``LOGS/history.data`` and ``SED/u_SED.csv``.
+``plots/``
+    Output of ``plot_blueloop_figs.py``.
 
-Science Case
+The atmosphere grid and filters are read from
+``../input_data/stellar_models/Kurucz2003all/`` and ``../input_data/filters/LSST/LSST``.
+
+Running MESA
 ============
-
-Blue loops in intermediate-mass stars (3–9 |Msun|) represent one of the most dramatic
-chromatic evolutionary phases outside of explosive events. During core helium burning, stars
-with appropriate envelope structure execute excursions toward higher effective temperature
-before returning to the red giant branch. This ~2000 K temperature swing occurs at nearly
-constant luminosity, making blue loops an ideal testbed for atmosphere interpolation across
-a wide Teff range.
-
-The blue loop crosses the classical Cepheid instability strip multiple times, producing:
-
-* Large-amplitude color changes (Δ(g−r) ~ 1 mag)
-* CMD tracks that traverse the instability strip
-* Multi-band magnitude evolution on ~10^5 yr timescales
-
-Mission Relevance
------------------
-
-* **Rubin/LSST**: Stars crossing instability strips appear as rare transients
-* **Roman**: Stellar population synthesis in nearby galaxies
-* **Gaia**: CMD calibration for intermediate-age populations
-
-Colors Module Demonstration
-===========================
-
-This test exercises:
-
-* Atmosphere interpolation across wide Teff range (4000–8000 K)
-* Multi-band synthetic photometry in LSST ugrizy
-* Time-resolved color evolution during evolutionary transitions
-* Dense temporal sampling to capture rapid CMD tracks
-
-Test Structure
-==============
-
-This test has two parts:
-
-**Part 1** (``inlist_start``): Creates a pre-main-sequence model and evolves through
-hydrogen exhaustion and red giant branch ascent to the onset of core helium burning.
-
-**Part 2** (``inlist_cepheid_blue_loop``): Continues evolution through the core helium
-burning phase. The model executes a blue loop, crossing the instability strip boundaries
-shown in the HR diagram.
-
-Configuration
-=============
-
-Stellar Parameters
-------------------
-
-* Mass: 5 |Msun|
-* Metallicity: Z = 0.008 (sub-solar, LMC-like)
-* Helium: Y = 0.256
-* Overshoot: Exponential, f = 0.012 (core), f = 0.022 (envelope)
-
-Colors Configuration
---------------------
-
-* Atmosphere grid: Kurucz2003all
-* Filter set: LSST ugrizy
-* Magnitude system: AB
-* Distance: 10 pc (absolute magnitudes)
-
-Output Products
-===============
-
-The ``history.data`` file contains:
-
-* Standard stellar evolution quantities (L, Teff, log g, composition)
-* MESA Colors photometry: u, g, r, i, z, y magnitudes
-* Bolometric magnitude and correction
-* Interpolation diagnostic (Interp_rad)
-
-Analysis Scripts
-================
-
-``python_helpers/plot_blue_loop.py``
-    Generates publication figures:
-    
-    * CMD tracks (g−r vs g) showing blue loop trajectory
-    * Multi-band light curves (magnitude vs time)
-    * Color evolution (g−r, r−i vs time)
-    * Teff evolution overlaid with instability strip boundaries
-
-Running the Test
-================
 
 .. code-block:: bash
 
-   # Build and run
-   ./mk
-   ./rn
+   export MESA_DIR=/path/to/mesa      # the MESA pre-release with Custom Colors (commit de84c60fd)
+   make
+   MESA_SKIP_OPTIONAL=t ./rn          # run from standard_start.mod
+   # ./rn                             # first rebuild start.mod with inlist_start (overwrites standard_start.mod)
 
-   # Or run with restart capability
-   ./rn1
+Making the figures
+==================
 
-   # Generate analysis figures
-   cd python_helpers
-   python plot_blue_loop.py
+Requires ``sed-model`` 0.4.9 (the figures in the paper were written with Matplotlib 3.11.2).
 
-Expected Results
-================
+.. code-block:: bash
 
-The model should:
+   python plot_blueloop_figs.py --run-dir . --grid ../input_data/stellar_models/Kurucz2003all --out-dir plots
 
-1. Complete blue loop evolution in ~6000 models
-2. Cross Teff ~ 6000 K (instability strip) at least twice
-3. Show Δ(g−r) > 0.8 mag color change
-4. Produce continuous CMD tracks in LSST filters
+This writes
 
-Figures for Paper
-=================
+* ``plots/fig_blueloop_cmd.pdf``: paper Figure 7 (g vs g-r track and epoch SEDs);
+* ``plots/fig_blueloop_evolution.pdf``: supplement Figure S14 (ugrizy light curves and epoch SEDs);
+* PNG copies of both, ``blueloop_numbers.csv`` (the numbers quoted in the text),
+  ``epoch_seds.csv`` and ``validation_sedmodel_vs_history.csv`` (SED_Model magnitudes at the
+  four epochs compared with the history columns).
 
-This demonstration produces figures for Section 4.X of the MESA Colors paper:
-
-* **Figure Xa**: CMD track showing blue loop trajectory in g vs (g−r)
-* **Figure Xb**: Multi-band magnitude evolution vs stellar age
-* **Figure Xc**: Color evolution (g−r) vs age with instability strip crossing marked
-
-Last Updated
-============
-
-January 2025 (MESA Colors paper development)
+The CMD and light curves are the MESA history magnitudes. The epoch SEDs are computed with
+SED_Model ``run_forward`` at each epoch's Teff, log g, radius and surface [M/H], on the same
+grid and filters, at 10 pc.
 
 .. |Msun| replace:: M\ :sub:`☉`

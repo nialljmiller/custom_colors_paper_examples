@@ -71,13 +71,9 @@
    ! STOPPING CONDITIONS
    ! =========================================================================
    
-   ! FIXED: Stop when He core mass reaches TP-AGB value
-   ! For 2 Msun, He core grows to ~0.46-0.48 Msun by TP-AGB
+   ! Stop when the He core mass reaches its TP-AGB value
+   ! (~0.46-0.48 Msun for 2 Msun)
    he_core_mass_limit = 0.48d0
-   
-   ! OLD (too early): 
-   ! xa_central_lower_limit_species(1) = 'he4'
-   ! xa_central_lower_limit(1) = 1d-4
 
    ! Safety limits
    max_age = 2d9               ! 2 Gyr safety limit

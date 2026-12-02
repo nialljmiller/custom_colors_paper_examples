@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<VOTABLE version="1.3"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+    xmlns:stc="http://www.ivoa.net/xml/STC/v1.30">
+    <RESOURCE type="results">
+        <LINK title="gaiadr3.gaia_source" content-role="doc" href="https://doi.org/10.17876/gaia/dr.3/1"/>
+        <INFO name="QUERY_STATUS" value="OK" />
+        <INFO name="QUERY" value="SELECT source_id,ra,dec,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,phot_g_mean_flux_over_error,phot_bp_mean_flux_over_error,phot_rp_mean_flux_over_error,bp_rp,phot_bp_rp_excess_factor,phot_rp_n_obs,phot_rp_n_blended_transits,duplicated_source FROM gaiadr3.gaia_source WHERE source_id IN (6904703228801028864,702343774145932544,704967037090946688,746545172372256384,757565233820538752,779106556394253824,798068905726303232,823773494718931968,841920040781646080,853819947756949120,95652018353917056,96331172942614528)" />
+        <INFO name="QUERY_LANGUAGE" value="adql-2.1" />
+        <INFO name="SOURCE" value="gaiadr3.gaia_source" />
+        <TABLE name="gaia_user_anonymous.2026-12-01-01-08-09-334646">
+                <FIELD name="source_id" ucd="meta.id;meta.main;meta.ref" ID="datalinkID" datatype="long"> <DESCRIPTION>Unique source identifier (unique within a particular Data Release)</DESCRIPTION> </FIELD>
+                <FIELD name="ra" unit="deg" ucd="pos.eq.ra;meta.main" datatype="double"> <DESCRIPTION>Right ascension</DESCRIPTION> </FIELD>
+                <FIELD name="dec" unit="deg" ucd="pos.eq.dec;meta.main" datatype="double"> <DESCRIPTION>Declination</DESCRIPTION> </FIELD>
+                <FIELD name="parallax" unit="mas" ucd="pos.parallax.trig" datatype="double"> <DESCRIPTION>Parallax</DESCRIPTION> </FIELD>
+                <FIELD name="parallax_error" unit="mas" ucd="stat.error;pos.parallax.trig" datatype="float"> <DESCRIPTION>Standard error of parallax</DESCRIPTION> </FIELD>
+                <FIELD name="phot_g_mean_mag" unit="mag" ucd="phot.mag;em.opt" datatype="float"> <DESCRIPTION>G-band mean magnitude</DESCRIPTION> </FIELD>
+                <FIELD name="phot_bp_mean_mag" unit="mag" ucd="phot.mag;em.opt.B" datatype="float"> <DESCRIPTION>Integrated BP mean magnitude</DESCRIPTION> </FIELD>
+                <FIELD name="phot_rp_mean_mag" unit="mag" ucd="phot.mag;em.opt.R" datatype="float"> <DESCRIPTION>Integrated RP mean magnitude</DESCRIPTION> </FIELD>
+                <FIELD name="phot_g_mean_flux_over_error" ucd="stat.snr;phot.flux;em.opt" datatype="float"> <DESCRIPTION>G-band mean flux divided by its error</DESCRIPTION> </FIELD>
+                <FIELD name="phot_bp_mean_flux_over_error" ucd="stat.snr;phot.flux;em.opt.B" datatype="float"> <DESCRIPTION>Integrated BP mean flux divided by its error</DESCRIPTION> </FIELD>
+                <FIELD name="phot_rp_mean_flux_over_error" ucd="stat.snr;phot.flux;em.opt.R" datatype="float"> <DESCRIPTION>Integrated RP mean flux divided by its error</DESCRIPTION> </FIELD>
+                <FIELD name="bp_rp" unit="mag" ucd="phot.color;em.opt.B;em.opt.R" datatype="float"> <DESCRIPTION>BP - RP colour</DESCRIPTION> </FIELD>
+                <FIELD name="phot_bp_rp_excess_factor" ucd="arith.factor;phot.flux;em.opt" datatype="float"> <DESCRIPTION>BP/RP excess factor</DESCRIPTION> </FIELD>
+                <FIELD name="phot_rp_n_obs" ucd="meta.number" datatype="short"> <DESCRIPTION>Number of observations contributing to RP photometry</DESCRIPTION> </FIELD>
+                <FIELD name="phot_rp_n_blended_transits" ucd="meta.number" datatype="short"> <DESCRIPTION>Number of RP blended transits</DESCRIPTION> </FIELD>
+                <FIELD name="duplicated_source" ucd="meta.code.status" datatype="boolean"> <DESCRIPTION>Source with multiple source identifiers</DESCRIPTION> </FIELD>
+            <DATA>
+                <TABLEDATA><TR><TD>95652018353917056</TD><TD>26.232401137403862</TD><TD>20.082682764562314</TD><TD>30.153469786700956</TD><TD>0.0401986</TD><TD>6.1095624</TD><TD>6.4575686</TD><TD>5.588483</TD><TD>3233.317</TD><TD>1211.8757</TD><TD>691.6652</TD><TD>0.8690858</TD><TD>1.2065519</TD><TD>19</TD><TD>0</TD><TD>False</TD></TR><TR><TD>96331172942614528</TD><TD>25.62258568627586</TD><TD>20.26551918225611</TD><TD>130.823369060264</TD><TD>0.15318972</TD><TD>4.99968</TD><TD>5.439818</TD><TD>4.4173326</TD><TD>1007.9877</TD><TD>955.4273</TD><TD>391.1525</TD><TD>1.0224853</TD><TD>1.2032187</TD><TD>17</TD><TD>0</TD><TD>False</TD></TR><TR><TD>702343774145932544</TD><TD>140.2625728404832</TD><TD>34.39263287351821</TD><TD>14.704195701416294</TD><TD>0.1808479</TD><TD>2.488654</TD><TD>3.7024338</TD><TD>2.1015406</TD><TD>500.79758</TD><TD>60.59486</TD><TD>65.68962</TD><TD>1.6008933</TD><TD>0.83836687</TD><TD>39</TD><TD>0</TD><TD>False</TD></TR><TR><TD>704967037090946688</TD><TD>133.146760620834</TD><TD>28.329783000362703</TD><TD>79.44818375718161</TD><TD>0.042877857</TD><TD>5.732681</TD><TD>6.155681</TD><TD>5.1470094</TD><TD>2908.0693</TD><TD>1917.1501</TD><TD>1102.7585</TD><TD>1.0086718</TD><TD>1.2131178</TD><TD>42</TD><TD>0</TD><TD>False</TD></TR><TR><TD>746545172372256384</TD><TD>150.24996758591067</TD><TD>31.92176197567589</TD><TD>66.99581320003026</TD><TD>0.09214865</TD><TD>5.2049575</TD><TD>5.544461</TD><TD>4.703913</TD><TD>1964.136</TD><TD>1558.8704</TD><TD>438.66434</TD><TD>0.84054756</TD><TD>1.198253</TD><TD>38</TD><TD>0</TD><TD>False</TD></TR><TR><TD>757565233820538752</TD><TD>169.61959969105789</TD><TD>33.0944300347131</TD><TD>7.982310491470233</TD><TD>0.48245052</TD><TD>3.0204449</TD><TD>3.946077</TD><TD>2.3562465</TD><TD>583.61633</TD><TD>40.51212</TD><TD>98.20162</TD><TD>1.5898306</TD><TD>1.0852362</TD><TD>13</TD><TD>0</TD><TD>False</TD></TR><TR><TD>779106556394253824</TD><TD>167.41547770774767</TD><TD>44.4983642995888</TD><TD>23.227226550456237</TD><TD>0.25128353</TD><TD>2.68003</TD><TD>3.5629916</TD><TD>2.2429957</TD><TD>836.63025</TD><TD>65.18379</TD><TD>98.18663</TD><TD>1.3199959</TD><TD>0.9511202</TD><TD>48</TD><TD>0</TD><TD>False</TD></TR><TR><TD>798068905726303232</TD><TD>143.9106108359265</TD><TD>35.80898121341234</TD><TD>89.009238360773</TD><TD>0.09367613</TD><TD>5.200431</TD><TD>5.587703</TD><TD>4.6535764</TD><TD>1784.0356</TD><TD>1390.2015</TD><TD>505.27496</TD><TD>0.93412685</TD><TD>1.2041979</TD><TD>29</TD><TD>0</TD><TD>False</TD></TR><TR><TD>823773494718931968</TD><TD>152.8329289582321</TD><TD>49.451988897100506</TD><TD>205.31478196510724</TD><TD>0.02237224</TD><TD>5.9611735</TD><TD>6.788394</TD><TD>5.066091</TD><TD>3562.7688</TD><TD>1076.8561</TD><TD>690.2248</TD><TD>1.7223029</TD><TD>1.2984587</TD><TD>56</TD><TD>0</TD><TD>False</TD></TR><TR><TD>841920040781646080</TD><TD>176.73186602245164</TD><TD>55.62804519747156</TD><TD>14.896201017584387</TD><TD>0.06273722</TD><TD>4.8879147</TD><TD>5.51388</TD><TD>4.136478</TD><TD>1945.008</TD><TD>1714.2544</TD><TD>509.74268</TD><TD>1.3774018</TD><TD>1.2484401</TD><TD>51</TD><TD>0</TD><TD>False</TD></TR><TR><TD>853819947756949120</TD><TD>157.65517382143014</TD><TD>55.980393770343866</TD><TD>77.24853141451939</TD><TD>0.08050579</TD><TD>4.673892</TD><TD>4.9525595</TD><TD>4.2518225</TD><TD>1778.3225</TD><TD>1367.4075</TD><TD>701.2398</TD><TD>0.700737</TD><TD>1.1819774</TD><TD>39</TD><TD>0</TD><TD>False</TD></TR><TR><TD>6904703228801028864</TD><TD>308.10012508821757</TD><TD>-9.852896020510071</TD><TD>40.424057561794726</TD><TD>0.04967189</TD><TD>5.4923334</TD><TD>5.837668</TD><TD>4.962313</TD><TD>1687.7024</TD><TD>1784.2186</TD><TD>728.9774</TD><TD>0.87535477</TD><TD>1.2134732</TD><TD>26</TD><TD>15</TD><TD>False</TD></TR>
+                </TABLEDATA>
+            </DATA>
+        </TABLE>
+    </RESOURCE>
+    <RESOURCE type="meta" utype="adhoc:service">
+        <PARAM name="standardID" datatype="char" arraysize="*" value="ivo://ivoa.net/std/DataLink#links-1.0" />
+        <PARAM name="accessURL" datatype="char" arraysize="*" value="https://gaia.aip.de/datalink/links" />
+        <GROUP name="inputParams">
+            <PARAM name="ID" datatype="char" arraysize="*" value="" ref="datalinkID"/>
+        </GROUP>
+    </RESOURCE>
+</VOTABLE>

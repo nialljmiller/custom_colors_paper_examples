@@ -1,0 +1,2 @@
+file,catalog_table,doi,query
+xp.xml,Gaia DR3 gaiadr3.xp_sampled_mean_spectrum,10.17876/gaia/dr.3/52,https://gaia.aip.de/tap/sync?REQUEST=doQuery&LANG=ADQL&QUERY=SELECT+%2A+FROM+gaiadr3.xp_sampled_mean_spectrum+WHERE+source_id+IN+%281022456139210632064%2C2135110401277424384%29

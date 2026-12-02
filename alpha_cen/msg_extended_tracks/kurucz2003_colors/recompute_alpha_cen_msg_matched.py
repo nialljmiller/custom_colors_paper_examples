@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Recompute the archived Alpha Cen comparison with Colors-matched responses.
+"""Compute MSG photometry with Colors-matched Johnson responses on the Alpha Cen tracks.
 
-Run with the MSG virtual environment and MSG_DIR set. The existing comparison
-CSV model selections are retained; only the MSG magnitudes are recalculated.
+Run with pymsg available and MSG_DIR set. The model selection is read from
+the existing comparison CSV, and the MSG magnitudes are computed and written
+back to that CSV.
 """
 
 import csv
@@ -21,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MSG = Path(os.environ["MSG_DIR"]).expanduser().resolve()
 GRID = ROOT / "msg_extended_tracks/kurucz2003_colors/sg-Kurucz2003all.h5"
 LOCAL = ROOT / "msg_extended_tracks/kurucz2003_colors/matched_passbands"
-COLORS_DATA = Path.home() / "MESA/mesa/data/colors_data"
+COLORS_DATA = ROOT / "msg_extended_tracks/kurucz2003_colors/colors_data"
 VEGA_FILE = COLORS_DATA / "stellar_models/vega_flam.csv"
 FILTER_DIR = COLORS_DATA / "filters/Generic/Johnson"
 MAKE_PASSBAND = MSG / "bin/make_passband"
@@ -136,11 +137,11 @@ def run_component(component, passbands):
     track_path = archive / f"{name}_msg_track.csv"
     comparison_path = archive / f"{name}_colors_msg_comparison.csv"
     track = np.genfromtxt(track_path, names=True, delimiter=",")
-    old = np.genfromtxt(comparison_path, names=True, delimiter=",")
-    selected = set(np.rint(old["model_number"]).astype(int))
+    existing = np.genfromtxt(comparison_path, names=True, delimiter=",")
+    selected = set(np.rint(existing["model_number"]).astype(int))
     track_models = np.rint(track["model_number"]).astype(int)
     use = np.flatnonzero(np.isin(track_models, list(selected)))
-    if len(use) != len(old) or set(track_models[use]) != selected:
+    if len(use) != len(existing) or set(track_models[use]) != selected:
         raise RuntimeError(f"{name}: current comparison model selection does not align with track CSV")
 
     phot_b = pymsg.PhotGrid(str(GRID), str(passbands["B"]))
@@ -174,7 +175,7 @@ def run_component(component, passbands):
         writer = csv.writer(stream)
         writer.writerow(columns)
         writer.writerows(rows)
-    print(f"Wrote {comparison_path} ({len(rows)} rows; preserved existing model selection)")
+    print(f"Wrote {comparison_path} ({len(rows)} rows; same model selection)")
     for label, values in (("delta B", rows[:, 12]), ("delta V", rows[:, 13]),
                           ("delta B-V", rows[:, 14])):
         print(f"Alpha Cen {component} {label}: median={np.median(values):+.6f}, "
@@ -192,8 +193,8 @@ def main():
         return
     if not GRID.is_file() or not MAKE_PASSBAND.is_file():
         raise FileNotFoundError("Kurucz MSG grid or MSG make_passband executable is missing")
-    # The MSG virtualenv supplies pymsg but not h5py; use system Python to
-    # create and inspect the HDF5 passbands, then return here for photometry.
+    # The passbands are made and checked with h5py under the system python3,
+    # then the photometry is computed here with pymsg.
     subprocess.run(["python3", str(Path(__file__).resolve()), "--prepare-passbands-only"],
                    check=True)
     passbands = {band: LOCAL / f"Johnson_{band}_Vega_matched.h5" for band in ("B", "V")}

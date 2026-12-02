@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
 """
-Batch runner for starspots CMD grid.
-Recreates MESA VI Figure 15 parameter space as a color-magnitude diagram.
+Batch runner for the starspot grid (5 masses x 4 fspot values = 20 models),
+the MESA VI Figure 15 parameter space.
 
-Grid: 5 masses x 4 fspot values = 20 models
+For each (mass, fspot), create_inlist writes inlist_starspots from
+inlist_starspots_template (initial_mass, fspot, log_directory and
+colors_results_directory = LOGS_M<mass>_f<fspot>), then MESA is run with ./rn.
+The first run compiles with make clean; make.
+
+Usage (from this folder, with MESA_DIR set):
+    python run_grid.py
 """
 
 import os
@@ -14,7 +20,7 @@ import subprocess
 # Grid parameters matching MESA VI Figure 15
 MASSES = [0.3, 0.6, 0.7, 0.9, 1.1]  # Solar masses
 FSPOTS = [0.2, 0.4, 0.6, 0.8]       # Spot filling factors
-XSPOT = 0.85                         # Fixed temperature contrast
+XSPOT = 0.85                         # Spot temperature contrast (all runs)
 
 # Paths
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -91,7 +97,7 @@ def main():
     print(f"Starting starspots CMD grid: {total} models")
     print(f"Masses: {MASSES}")
     print(f"fspot values: {FSPOTS}")
-    print(f"xspot (fixed): {XSPOT}")
+    print(f"xspot (all runs): {XSPOT}")
     print("=" * 50)
     
     first_run = True
@@ -122,7 +128,7 @@ def main():
     print(f"Grid complete: {completed}/{total} successful")
     if failed:
         print(f"Failed runs: {failed}")
-    print("\nNext: cd python_analysis && python plot_cmd.py")
+    print("\nNext: python plots/plot_starspots.py")
 
 
 if __name__ == "__main__":

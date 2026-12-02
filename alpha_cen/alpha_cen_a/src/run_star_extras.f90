@@ -73,7 +73,7 @@
          real(dp) :: X, Y, Z, B_mag, V_mag, Ks_mag
          ! constraints are predefined in the simplex_search_data.
          ! this routine's job is to assign those variables to current value in the model.
-         ! it is called whenever a new value of chi2 is calculated.
+         ! it is called each time a value of chi2 is calculated.
          ! only necessary to set the constraints you are actually using.
          ierr = 0
 
@@ -366,7 +366,7 @@
 
          ! if you want to check multiple conditions, it can be useful
          ! to set a different termination code depending on which
-         ! condition was triggered.  MESA provides 9 customizable
+         ! condition triggered.  MESA provides 9 customizable
          ! termination codes, named t_xtra1 .. t_xtra9.  You can
          ! customize the messages that will be printed upon exit by
          ! setting the corresponding termination_code_str value.
